@@ -40,6 +40,11 @@ export struct MessageRow {
     // Position in `messages` (the full list), for rows shown via `list-rows`.
     index: int,
     attachment: bool,
+    // The message was answered (IMAP \Answered).
+    answered: bool,
+    // Part of an exchange of more than one message: only then is there a
+    // conversation to expand.
+    has-thread: bool,
     conversation-open: bool,
     conversation-loading: bool,
     conversation: [ConversationRow],
@@ -178,6 +183,16 @@ component MessageItem inherits Rectangle {
                     font-weight: root.message.unread ? 600 : 400;
                     color: Theme.text;
                 }
+                if root.message.answered: Icon {
+                    source: @image-url("icons/reply.svg");
+                    width: 13px;
+                    height: 13px;
+                    y: (parent.height - self.height) / 2;
+                    tint: Theme.text-faint;
+                    opacity: area.has-hover ? 0 : 1;
+                    accessible-role: image;
+                    accessible-label: @tr("Replied");
+                }
                 if root.message.attachment: Icon {
                     source: @image-url("icons/paperclip.svg");
                     width: 13px;
@@ -242,7 +257,7 @@ component MessageItem inherits Rectangle {
                 }
             }
         }
-        Rectangle {
+        if root.message.has-thread || root.message.conversation-open: Rectangle {
             x: 4px; y: 28px; width: 24px; height: 24px;
             background: conversation-toggle.has-hover ? Theme.hover : transparent;
             border-radius: Theme.radius-s;

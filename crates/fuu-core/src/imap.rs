@@ -289,6 +289,33 @@ pub struct MessageSummary {
     pub flagged: bool,
     /// The message carries attachments (from BODYSTRUCTURE).
     pub attachment: bool,
+    /// Message-ID without angle brackets (from ENVELOPE; may be empty).
+    pub message_id: String,
+    /// Message-IDs named by In-Reply-To (from ENVELOPE), without brackets.
+    pub in_reply_to: Vec<String>,
+}
+
+impl MessageSummary {
+    /// Whether the message belongs to an exchange of more than one message,
+    /// judged from the list alone (no extra IMAP round trips): it replies to
+    /// something, it was answered, or another message in `page` replies to it.
+    pub fn in_thread(&self, page: &[MessageSummary]) -> bool {
+        !self.in_reply_to.is_empty()
+            || self.answered
+            || (!self.message_id.is_empty() && page.iter().any(|m| m.in_reply_to.iter().any(|id| id == &self.message_id)))
+    }
+}
+
+/// Message-IDs in an ENVELOPE field such as `<a@x> <b@y>`: the bracketed
+/// tokens, or the whole trimmed value when it has no brackets.
+fn envelope_ids(raw: &[u8]) -> Vec<String> {
+    let text = String::from_utf8_lossy(raw);
+    let mut ids: Vec<String> = text.split('<').skip(1).filter_map(|part| part.split_once('>').map(|(id, _)| id.trim().to_owned())).collect();
+    if ids.is_empty() && !text.trim().is_empty() && !text.contains(['<', '>']) {
+        ids.push(text.trim().to_owned());
+    }
+    ids.retain(|id| !id.is_empty() && !id.chars().any(char::is_whitespace));
+    ids
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -408,6 +435,8 @@ fn summary_from_fetch(fetch: &Fetch) -> Option<MessageSummary> {
         answered: flags.contains(&Flag::Answered),
         flagged: flags.contains(&Flag::Flagged),
         attachment: fetch.bodystructure().is_some_and(has_attachment),
+        message_id: envelope.and_then(|e| e.message_id.as_deref()).map(envelope_ids).and_then(|ids| ids.into_iter().next()).unwrap_or_default(),
+        in_reply_to: envelope.and_then(|e| e.in_reply_to.as_deref()).map(envelope_ids).unwrap_or_default(),
     })
 }
 
@@ -621,6 +650,31 @@ mod tests {
     fn conversation_ids_do_not_infer_threads_from_subjects() {
         let raw = b"Subject: Re: hello\r\nFrom: sender@example.org\r\n\r\n";
         assert!(super::conversation_ids(raw).is_empty());
+    }
+
+    #[test]
+    fn envelope_ids_take_bracketed_tokens() {
+        assert_eq!(super::envelope_ids(b"<a@x.org> <b@y.org>"), ["a@x.org", "b@y.org"]);
+        assert_eq!(super::envelope_ids(b"bare@x.org"), ["bare@x.org"]);
+        assert!(super::envelope_ids(b"").is_empty());
+        assert!(super::envelope_ids(b"<>").is_empty());
+    }
+
+    #[test]
+    fn a_lone_message_is_not_in_a_thread() {
+        let summary = |id: &str, reply: &[&str], answered: bool| super::MessageSummary {
+            uid: 1, subject: String::new(), from_name: String::new(), from_email: String::new(), date: 0,
+            seen: true, answered, flagged: false, attachment: false,
+            message_id: id.into(), in_reply_to: reply.iter().map(|s| s.to_string()).collect(),
+        };
+        let lone = summary("a@x", &[], false);
+        let reply = summary("b@x", &["a@x"], false);
+        assert!(!lone.in_thread(std::slice::from_ref(&lone)));
+        // Replied to by another message on the page, or itself a reply.
+        assert!(lone.in_thread(&[lone.clone(), reply.clone()]));
+        assert!(reply.in_thread(std::slice::from_ref(&reply)));
+        // Answered elsewhere (the reply is in Sent, not on this page).
+        assert!(summary("c@x", &[], true).in_thread(&[]));
     }
     use super::*;
 

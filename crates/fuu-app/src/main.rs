@@ -182,6 +182,8 @@ fn spawn_mail_feed(ui: slint::Weak<AppWindow>) {
                             date: date.into(),
                             unread,
                             attachment: (offset + k) % 4 == 1,
+                            answered: (offset + k) % 5 == 2,
+                            has_thread: (offset + k) % 5 == 2 || (offset + k) % 3 == 0,
                             section: section.into(),
                             ..Default::default()
                         })
@@ -1954,7 +1956,7 @@ fn main() -> Result<(), slint::PlatformError> {
                                     ConversationRow { sender: "Alex Morgan".into(), subject: "Re: Project".into(), date: "11/17".into(), sent: false },
                                     ConversationRow { sender: "me@example.com".into(), subject: "Re: Project".into(), date: "11/12".into(), sent: true },
                                 ];
-                                vec.set_row_data(0, MessageRow { conversation_open: true, conversation: ModelRc::new(VecModel::from(children)), ..row });
+                                vec.set_row_data(0, MessageRow { has_thread: true, conversation_open: true, conversation: ModelRc::new(VecModel::from(children)), ..row });
                             }
                         }
                     }

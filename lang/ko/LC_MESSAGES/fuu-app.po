@@ -6,11 +6,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
-#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:675
+#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:742
 msgid "Search"
 msgstr "검색"
 
-#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:801 crates/fuu-app/ui/setup.slint:194
+#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:868 crates/fuu-app/ui/setup.slint:194
 msgid "Cancel"
 msgstr "취소"
 
@@ -42,199 +42,203 @@ msgstr "크게"
 msgid "Huge"
 msgstr "아주 크게"
 
-#: crates/fuu-app/ui/main.slint:217
+#: crates/fuu-app/ui/main.slint:194
+msgid "Replied"
+msgstr "답장함"
+
+#: crates/fuu-app/ui/main.slint:244
 msgid "Move to Inbox"
 msgstr "받은편지함으로 이동"
 
-#: crates/fuu-app/ui/main.slint:222 crates/fuu-app/src/mail.rs:724 crates/fuu-core/src/engine.rs:653
+#: crates/fuu-app/ui/main.slint:249 crates/fuu-app/src/mail.rs:762 crates/fuu-core/src/engine.rs:675
 msgid "Archive"
 msgstr "보관"
 
-#: crates/fuu-app/ui/main.slint:227 crates/fuu-app/ui/settings.slint:251
+#: crates/fuu-app/ui/main.slint:254 crates/fuu-app/ui/settings.slint:251
 msgid "Delete"
 msgstr "삭제"
 
-#: crates/fuu-app/ui/main.slint:309 crates/fuu-app/src/main.rs:599 crates/fuu-app/src/main.rs:1392 crates/fuu-app/src/main.rs:1453
+#: crates/fuu-app/ui/main.slint:376 crates/fuu-app/src/main.rs:601 crates/fuu-app/src/main.rs:1457 crates/fuu-app/src/main.rs:1518
 msgid "New message"
 msgstr "새 메일"
 
-#: crates/fuu-app/ui/main.slint:397 crates/fuu-app/src/mail.rs:650 crates/fuu-app/src/mail.rs:721 crates/fuu-core/src/engine.rs:654
+#: crates/fuu-app/ui/main.slint:464 crates/fuu-app/src/mail.rs:688 crates/fuu-app/src/mail.rs:759 crates/fuu-core/src/engine.rs:676
 msgid "Inbox"
 msgstr "받은편지함"
 
-#: crates/fuu-app/ui/main.slint:398 crates/fuu-app/src/mail.rs:698
+#: crates/fuu-app/ui/main.slint:465 crates/fuu-app/src/mail.rs:736
 msgid "No account"
 msgstr "계정 없음"
 
-#: crates/fuu-app/ui/main.slint:707
+#: crates/fuu-app/ui/main.slint:774
 msgid "Update {}"
 msgstr "업데이트 {}"
 
-#: crates/fuu-app/ui/main.slint:708
+#: crates/fuu-app/ui/main.slint:775
 msgid "Updating {}%"
 msgstr "업데이트 중 {}%"
 
-#: crates/fuu-app/ui/main.slint:709
+#: crates/fuu-app/ui/main.slint:776
 msgid "Restart to update"
 msgstr "다시 시작하여 업데이트"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:853
 msgid "Continue signing in in your browser"
 msgstr "브라우저에서 로그인을 계속하세요"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:853
 msgid "You need to sign in again"
 msgstr "다시 로그인해야 합니다"
 
-#: crates/fuu-app/ui/main.slint:800
+#: crates/fuu-app/ui/main.slint:867
 msgid "Sign in"
 msgstr "로그인"
 
-#: crates/fuu-app/ui/main.slint:819 crates/fuu-app/ui/main.slint:1338 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
+#: crates/fuu-app/ui/main.slint:886 crates/fuu-app/ui/main.slint:1407 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
 msgid "Add account"
 msgstr "계정 추가"
 
-#: crates/fuu-app/ui/main.slint:823
+#: crates/fuu-app/ui/main.slint:890
 msgid "Reload"
 msgstr "새로 고침"
 
-#: crates/fuu-app/ui/main.slint:898
+#: crates/fuu-app/ui/main.slint:967
 msgid "Save"
 msgstr "저장"
 
-#: crates/fuu-app/ui/main.slint:902
+#: crates/fuu-app/ui/main.slint:971
 msgid "Reply (R)"
 msgstr "답장(R)"
 
-#: crates/fuu-app/ui/main.slint:903
+#: crates/fuu-app/ui/main.slint:972
 msgid "Reply all (A)"
 msgstr "전체 답장(A)"
 
-#: crates/fuu-app/ui/main.slint:904
+#: crates/fuu-app/ui/main.slint:973
 msgid "Forward (F)"
 msgstr "전달(F)"
 
-#: crates/fuu-app/ui/main.slint:906
+#: crates/fuu-app/ui/main.slint:975
 msgid "Move to Inbox (E)"
 msgstr "받은편지함으로 이동(E)"
 
-#: crates/fuu-app/ui/main.slint:907
+#: crates/fuu-app/ui/main.slint:976
 msgid "Archive (E)"
 msgstr "보관(E)"
 
-#: crates/fuu-app/ui/main.slint:908
+#: crates/fuu-app/ui/main.slint:977
 msgid "Delete (Delete)"
 msgstr "삭제(Delete)"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:988
 msgid "To: {}   CC: {}"
 msgstr "받는 사람: {}   참조: {}"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:988
 msgid "To: {}"
 msgstr "받는 사람: {}"
 
-#: crates/fuu-app/ui/main.slint:954
+#: crates/fuu-app/ui/main.slint:1023
 msgid "Remote images blocked (so the sender cannot tell you opened this)"
 msgstr "외부 이미지를 차단했습니다(보낸 사람이 열람 여부를 알 수 없도록)"
 
-#: crates/fuu-app/ui/main.slint:955
+#: crates/fuu-app/ui/main.slint:1024
 msgid "Tracking images blocked"
 msgstr "추적 이미지를 차단했습니다"
 
-#: crates/fuu-app/ui/main.slint:973 crates/fuu-app/src/mail.rs:164 crates/fuu-app/src/mail.rs:414 crates/fuu-app/src/mail.rs:665
+#: crates/fuu-app/ui/main.slint:1042 crates/fuu-app/src/mail.rs:165 crates/fuu-app/src/mail.rs:415 crates/fuu-app/src/mail.rs:703
 msgid "Loading…"
 msgstr "불러오는 중…"
 
-#: crates/fuu-app/ui/main.slint:973
+#: crates/fuu-app/ui/main.slint:1042
 msgid "Show"
 msgstr "표시"
 
-#: crates/fuu-app/ui/main.slint:1000
+#: crates/fuu-app/ui/main.slint:1069
 msgid "Copy"
 msgstr "복사"
 
-#: crates/fuu-app/ui/main.slint:1001
+#: crates/fuu-app/ui/main.slint:1070
 msgid "Select all"
 msgstr "모두 선택"
 
-#: crates/fuu-app/ui/main.slint:1090
+#: crates/fuu-app/ui/main.slint:1159
 msgid "From"
 msgstr "보낸 사람"
 
-#: crates/fuu-app/ui/main.slint:1096
+#: crates/fuu-app/ui/main.slint:1165
 msgid "To"
 msgstr "받는 사람"
 
-#: crates/fuu-app/ui/main.slint:1115
+#: crates/fuu-app/ui/main.slint:1184
 msgid "Separate several with commas"
 msgstr "여러 개는 쉼표로 구분"
 
-#: crates/fuu-app/ui/main.slint:1121
+#: crates/fuu-app/ui/main.slint:1190
 msgid "Not shown to other recipients"
 msgstr "다른 받는 사람에게는 표시되지 않습니다"
 
-#: crates/fuu-app/ui/main.slint:1123 crates/fuu-app/ui/main.slint:1123
+#: crates/fuu-app/ui/main.slint:1192 crates/fuu-app/ui/main.slint:1192
 msgid "Subject"
 msgstr "제목"
 
-#: crates/fuu-app/ui/main.slint:1180 crates/fuu-core/src/engine.rs:723
+#: crates/fuu-app/ui/main.slint:1249 crates/fuu-core/src/engine.rs:745
 msgid "Sending…"
 msgstr "보내는 중…"
 
-#: crates/fuu-app/ui/main.slint:1180
+#: crates/fuu-app/ui/main.slint:1249
 msgid "Send"
 msgstr "보내기"
 
-#: crates/fuu-app/ui/main.slint:1207
+#: crates/fuu-app/ui/main.slint:1276
 msgid "Select a message"
 msgstr "메일을 선택하세요"
 
-#: crates/fuu-app/ui/main.slint:1209
+#: crates/fuu-app/ui/main.slint:1278
 msgid "j / k move   r reply   a reply all   f forward   e archive   c new"
 msgstr "j / k 이동   r 답장   a 전체 답장   f 전달   e 보관   c 새 메일"
 
-#: crates/fuu-app/ui/main.slint:1333
+#: crates/fuu-app/ui/main.slint:1402
 msgid "In use"
 msgstr "사용 중"
 
-#: crates/fuu-app/ui/main.slint:1337
+#: crates/fuu-app/ui/main.slint:1406
 msgid "Sign in again"
 msgstr "다시 로그인"
 
-#: crates/fuu-app/ui/main.slint:1364
+#: crates/fuu-app/ui/main.slint:1433
 msgid "No folders yet"
 msgstr "아직 폴더가 없습니다"
 
-#: crates/fuu-app/ui/main.slint:1375
+#: crates/fuu-app/ui/main.slint:1444
 msgid "Open this link?"
 msgstr "이 링크를 열까요?"
 
-#: crates/fuu-app/ui/main.slint:1376
+#: crates/fuu-app/ui/main.slint:1445
 msgid "This URL will open in your default browser."
 msgstr "기본 브라우저에서 다음 URL을 엽니다."
 
-#: crates/fuu-app/ui/main.slint:1378
+#: crates/fuu-app/ui/main.slint:1447
 msgid "Open in browser"
 msgstr "브라우저에서 열기"
 
-#: crates/fuu-app/ui/main.slint:1384
+#: crates/fuu-app/ui/main.slint:1453
 msgid "This may be a program"
 msgstr "프로그램일 수 있습니다"
 
-#: crates/fuu-app/ui/main.slint:1385
+#: crates/fuu-app/ui/main.slint:1454
 msgid "Opening this kind of file runs a program. Do not save it unless you know the sender."
 msgstr "이런 종류의 파일을 열면 프로그램이 실행됩니다. 보낸 사람을 모르면 저장하지 마세요."
 
-#: crates/fuu-app/ui/main.slint:1387
+#: crates/fuu-app/ui/main.slint:1456
 msgid "Save anyway"
 msgstr "그래도 저장"
 
-#: crates/fuu-app/ui/main.slint:1393
+#: crates/fuu-app/ui/main.slint:1462
 msgid "Overlap test"
 msgstr "겹침 테스트"
 
-#: crates/fuu-app/ui/main.slint:1394
+#: crates/fuu-app/ui/main.slint:1463
 msgid "Slint draws this dialogue. With Blitz it sits above the document; with a WebView the WebView is hidden while it shows."
 msgstr "이 대화상자는 Slint가 그립니다. Blitz에서는 문서 위에 겹쳐 표시되고, WebView에서는 표시되는 동안 WebView를 숨깁니다."
 
@@ -306,7 +310,7 @@ msgstr "시작할 때 업데이트 확인"
 msgid "Looks at the GitHub releases and tells you about a new version. Updates are installed only after their signature is verified."
 msgstr "GitHub 릴리스를 확인해 새 버전이 있으면 알려 줍니다. 업데이트는 서명을 확인한 뒤에만 설치합니다."
 
-#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:62
+#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:89
 msgid "Checking…"
 msgstr "확인 중…"
 
@@ -386,7 +390,7 @@ msgstr "GNU General Public License v3.0으로 배포됩니다."
 msgid "Built with Slint (GPLv3), Blitz (MIT / Apache-2.0) and other open-source software."
 msgstr "Slint(GPLv3), Blitz(MIT / Apache-2.0) 등 오픈 소스 소프트웨어를 사용합니다."
 
-#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:275
+#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:277
 msgid "Edit account"
 msgstr "계정 편집"
 
@@ -474,187 +478,187 @@ msgstr "연결하고 추가"
 msgid "Add with password"
 msgstr "비밀번호로 추가"
 
-#: crates/fuu-app/src/mail.rs:132
+#: crates/fuu-app/src/mail.rs:133
 msgid "This message cannot be shown ({0})."
 msgstr "이 메일을 표시할 수 없습니다({0})."
 
-#: crates/fuu-app/src/mail.rs:193
+#: crates/fuu-app/src/mail.rs:194
 msgid "Could not read the attachment"
 msgstr "첨부 파일을 읽을 수 없습니다"
 
-#: crates/fuu-app/src/mail.rs:194
+#: crates/fuu-app/src/mail.rs:195
 msgid "Could not save: {0}"
 msgstr "저장할 수 없습니다: {0}"
 
-#: crates/fuu-app/src/mail.rs:434
+#: crates/fuu-app/src/mail.rs:435
 msgid "Add an account and your mail appears here"
 msgstr "계정을 추가하면 여기에 메일이 표시됩니다"
 
-#: crates/fuu-app/src/mail.rs:468
+#: crates/fuu-app/src/mail.rs:469
 msgid "Account settings saved"
 msgstr "계정 설정을 저장했습니다"
 
-#: crates/fuu-app/src/mail.rs:485
+#: crates/fuu-app/src/mail.rs:486
 msgid "Could not open the browser: {0}"
 msgstr "브라우저를 열 수 없습니다: {0}"
 
-#: crates/fuu-app/src/mail.rs:541 crates/fuu-app/src/mail.rs:560
+#: crates/fuu-app/src/mail.rs:543 crates/fuu-app/src/mail.rs:562
 msgid "No messages"
 msgstr "메일이 없습니다"
 
-#: crates/fuu-app/src/mail.rs:579
+#: crates/fuu-app/src/mail.rs:612
 msgid "Could not load the message: {0}"
 msgstr "메일을 불러올 수 없습니다: {0}"
 
-#: crates/fuu-app/src/mail.rs:594
+#: crates/fuu-app/src/mail.rs:627
 msgid "Loaded {0} of {1} remote images"
 msgstr "외부 이미지 {1}개 중 {0}개를 불러왔습니다"
 
-#: crates/fuu-app/src/mail.rs:620
+#: crates/fuu-app/src/mail.rs:654
 msgid "Moved to Trash"
 msgstr "휴지통으로 이동했습니다"
 
-#: crates/fuu-app/src/mail.rs:621
+#: crates/fuu-app/src/mail.rs:655
 msgid "Archived"
 msgstr "보관했습니다"
 
-#: crates/fuu-app/src/mail.rs:622
+#: crates/fuu-app/src/mail.rs:656
 msgid "Moved back to Inbox"
 msgstr "받은편지함으로 되돌렸습니다"
 
-#: crates/fuu-app/src/mail.rs:629
+#: crates/fuu-app/src/mail.rs:667
 msgid "Sent ({0})"
 msgstr "보냈습니다({0})"
 
-#: crates/fuu-app/src/mail.rs:630 crates/fuu-app/src/mail.rs:723
+#: crates/fuu-app/src/mail.rs:668 crates/fuu-app/src/mail.rs:761
 msgid "Sent"
 msgstr "보냈습니다"
 
-#: crates/fuu-app/src/mail.rs:699
+#: crates/fuu-app/src/mail.rs:737
 msgid "Add one to get started"
 msgstr "계정을 추가해 시작하세요"
 
-#: crates/fuu-app/src/mail.rs:722
+#: crates/fuu-app/src/mail.rs:760
 msgid "Drafts"
 msgstr "임시 보관함"
 
-#: crates/fuu-app/src/mail.rs:725
+#: crates/fuu-app/src/mail.rs:763
 msgid "Junk"
 msgstr "스팸"
 
-#: crates/fuu-app/src/mail.rs:726 crates/fuu-core/src/engine.rs:652
+#: crates/fuu-app/src/mail.rs:764 crates/fuu-core/src/engine.rs:674
 msgid "Trash"
 msgstr "휴지통"
 
-#: crates/fuu-app/src/mail.rs:779 crates/fuu-app/src/main.rs:269 crates/fuu-app/src/main.rs:445 crates/fuu-app/src/main.rs:504
+#: crates/fuu-app/src/mail.rs:818 crates/fuu-app/src/main.rs:271 crates/fuu-app/src/main.rs:447 crates/fuu-app/src/main.rs:506
 msgid "(no subject)"
 msgstr "(제목 없음)"
 
-#: crates/fuu-app/src/mail.rs:963
+#: crates/fuu-app/src/mail.rs:1076
 msgid "Enter an email address"
 msgstr "이메일 주소를 입력하세요"
 
-#: crates/fuu-app/src/mail.rs:965
+#: crates/fuu-app/src/mail.rs:1078
 msgid "Enter a password"
 msgstr "비밀번호를 입력하세요"
 
-#: crates/fuu-app/src/mail.rs:968
+#: crates/fuu-app/src/mail.rs:1081
 msgid "Fill in the server settings"
 msgstr "서버 설정을 입력하세요"
 
-#: crates/fuu-app/src/mail.rs:971
+#: crates/fuu-app/src/mail.rs:1084
 msgid "The port number is not valid"
 msgstr "포트 번호가 올바르지 않습니다"
 
-#: crates/fuu-app/src/mail.rs:980 crates/fuu-app/src/mail.rs:1014
+#: crates/fuu-app/src/mail.rs:1093 crates/fuu-app/src/mail.rs:1127
 msgid "Accounts cannot be added while showing development data (start without FUU_SPIKE_FEED)"
 msgstr "개발용 데이터를 표시하는 동안에는 계정을 추가할 수 없습니다(FUU_SPIKE_FEED 없이 실행하세요)"
 
-#: crates/fuu-app/src/mail.rs:1010
+#: crates/fuu-app/src/mail.rs:1123
 msgid "This address does not support signing in through the browser"
 msgstr "이 주소는 브라우저 로그인을 지원하지 않습니다"
 
-#: crates/fuu-app/src/main.rs:251
+#: crates/fuu-app/src/main.rs:253
 msgid "You can have up to 32 tabs"
 msgstr "탭은 최대 32개까지 열 수 있습니다"
 
-#: crates/fuu-app/src/main.rs:274
+#: crates/fuu-app/src/main.rs:276
 msgid "Settings"
 msgstr "설정"
 
-#: crates/fuu-app/src/main.rs:446
+#: crates/fuu-app/src/main.rs:448
 msgid "Attachment of “{0}”"
 msgstr "“{0}”의 첨부 파일"
 
-#: crates/fuu-app/src/main.rs:564
+#: crates/fuu-app/src/main.rs:566
 msgid "Fuu is your default mail app."
 msgstr "Fuu가 기본 메일 앱입니다."
 
-#: crates/fuu-app/src/main.rs:565
+#: crates/fuu-app/src/main.rs:567
 msgid "Email links currently open another app."
 msgstr "지금은 이메일 링크를 열면 다른 앱이 실행됩니다."
 
-#: crates/fuu-app/src/main.rs:566
+#: crates/fuu-app/src/main.rs:568
 msgid "Available when Fuu runs as an app (Fuu.app)."
 msgstr "Fuu를 앱(Fuu.app)으로 실행하면 사용할 수 있습니다."
 
-#: crates/fuu-app/src/main.rs:595
+#: crates/fuu-app/src/main.rs:597
 msgid "Could not open the email link"
 msgstr "이메일 링크를 열 수 없습니다"
 
-#: crates/fuu-app/src/main.rs:616
+#: crates/fuu-app/src/main.rs:618
 msgid "(no account set up)"
 msgstr "(계정이 설정되지 않음)"
 
-#: crates/fuu-app/src/main.rs:894
+#: crates/fuu-app/src/main.rs:941
 msgid "System default"
 msgstr "시스템 설정 따르기"
 
-#: crates/fuu-app/src/main.rs:918
+#: crates/fuu-app/src/main.rs:966
 msgid "Could not save settings: {0}"
 msgstr "설정을 저장할 수 없습니다: {0}"
 
-#: crates/fuu-app/src/main.rs:1198
+#: crates/fuu-app/src/main.rs:1263
 msgid "Saved: {0}"
 msgstr "저장했습니다: {0}"
 
-#: crates/fuu-app/src/main.rs:1356
+#: crates/fuu-app/src/main.rs:1421
 msgid "Copied {0} characters"
 msgstr "{0}자를 복사했습니다"
 
-#: crates/fuu-app/src/main.rs:1421
+#: crates/fuu-app/src/main.rs:1486
 msgid "Choose Fuu in Default apps to finish"
 msgstr "‘기본 앱’에서 Fuu를 선택하면 완료됩니다"
 
-#: crates/fuu-app/src/main.rs:1465 crates/fuu-app/src/main.rs:1999
+#: crates/fuu-app/src/main.rs:1530 crates/fuu-app/src/main.rs:2085
 msgid "Reply all"
 msgstr "전체 답장"
 
-#: crates/fuu-app/src/main.rs:1465
+#: crates/fuu-app/src/main.rs:1530
 msgid "Reply"
 msgstr "답장"
 
-#: crates/fuu-app/src/main.rs:1508
+#: crates/fuu-app/src/main.rs:1573
 msgid "Forward"
 msgstr "전달"
 
-#: crates/fuu-app/src/main.rs:1636
+#: crates/fuu-app/src/main.rs:1701
 msgid "Cannot send while showing development data"
 msgstr "개발용 데이터를 표시하는 동안에는 보낼 수 없습니다"
 
-#: crates/fuu-app/src/main.rs:1638
+#: crates/fuu-app/src/main.rs:1703
 msgid "There is no account to send from"
 msgstr "보낼 계정이 없습니다"
 
-#: crates/fuu-app/src/main.rs:1645 crates/fuu-core/src/compose.rs:443
+#: crates/fuu-app/src/main.rs:1710 crates/fuu-core/src/compose.rs:443
 msgid "Enter a recipient"
 msgstr "받는 사람을 입력하세요"
 
-#: crates/fuu-app/src/main.rs:1726
+#: crates/fuu-app/src/main.rs:1791
 msgid "Could not read: {0}"
 msgstr "읽을 수 없습니다: {0}"
 
-#: crates/fuu-app/src/main.rs:1728
+#: crates/fuu-app/src/main.rs:1793
 msgid "The attachments total {0}. Some servers will not accept that much"
 msgstr "첨부 파일 합계가 {0}입니다. 일부 서버는 받지 않을 수 있습니다"
 
@@ -734,27 +738,27 @@ msgstr "이번 달"
 msgid "{0} {1}"
 msgstr "{1}년 {0}"
 
-#: crates/fuu-app/src/update.rs:77
+#: crates/fuu-app/src/update.rs:108
 msgid "Version {0} is available."
 msgstr "새 버전 {0}이(가) 있습니다."
 
-#: crates/fuu-app/src/update.rs:82
+#: crates/fuu-app/src/update.rs:113
 msgid "You have the latest version ({0})."
 msgstr "최신 버전({0})을 사용 중입니다."
 
-#: crates/fuu-app/src/update.rs:87
+#: crates/fuu-app/src/update.rs:118
 msgid "Could not check: {0}"
 msgstr "확인할 수 없습니다: {0}"
 
-#: crates/fuu-app/src/update.rs:132
+#: crates/fuu-app/src/update.rs:163
 msgid "Could not download: {0}"
 msgstr "다운로드할 수 없습니다: {0}"
 
-#: crates/fuu-app/src/update.rs:139
+#: crates/fuu-app/src/update.rs:170
 msgid "Version {0} is installed. Restart to use it."
 msgstr "버전 {0}을(를) 설치했습니다. 다시 시작하면 사용할 수 있습니다."
 
-#: crates/fuu-app/src/update.rs:141
+#: crates/fuu-app/src/update.rs:172
 msgid "Could not update: {0}"
 msgstr "업데이트할 수 없습니다: {0}"
 
@@ -914,75 +918,75 @@ msgstr "설정 파일을 읽거나 쓸 수 없습니다: {0}"
 msgid "Could not understand the settings file: {0}"
 msgstr "설정 파일을 해석할 수 없습니다: {0}"
 
-#: crates/fuu-core/src/engine.rs:229 crates/fuu-core/src/engine.rs:244 crates/fuu-core/src/engine.rs:282 crates/fuu-core/src/engine.rs:449
+#: crates/fuu-core/src/engine.rs:235 crates/fuu-core/src/engine.rs:250 crates/fuu-core/src/engine.rs:288 crates/fuu-core/src/engine.rs:455
 msgid "Connecting to {0}…"
 msgstr "{0}에 연결하는 중…"
 
-#: crates/fuu-core/src/engine.rs:242 crates/fuu-core/src/engine.rs:713
+#: crates/fuu-core/src/engine.rs:248 crates/fuu-core/src/engine.rs:735
 msgid "Account not found"
 msgstr "계정을 찾을 수 없습니다"
 
-#: crates/fuu-core/src/engine.rs:273
+#: crates/fuu-core/src/engine.rs:279
 msgid "No OAuth provider given"
 msgstr "OAuth 공급자가 지정되지 않았습니다"
 
-#: crates/fuu-core/src/engine.rs:280
+#: crates/fuu-core/src/engine.rs:286
 msgid "{0} did not issue a refresh token"
 msgstr "{0}에서 새로 고침 토큰을 발급하지 않았습니다"
 
-#: crates/fuu-core/src/engine.rs:298
+#: crates/fuu-core/src/engine.rs:304
 msgid "No OAuth client ID for {0} is set up. Put client_id in {1} in the settings folder"
 msgstr "{0}의 OAuth 클라이언트 ID가 설정되지 않았습니다. 설정 폴더의 {1}에 client_id를 적으세요"
 
-#: crates/fuu-core/src/engine.rs:310
+#: crates/fuu-core/src/engine.rs:316
 msgid "Sign in to {0} in your browser…"
 msgstr "브라우저에서 {0}에 로그인하세요…"
 
-#: crates/fuu-core/src/engine.rs:324
+#: crates/fuu-core/src/engine.rs:330
 msgid "Unknown OAuth provider"
 msgstr "알 수 없는 OAuth 공급자"
 
-#: crates/fuu-core/src/engine.rs:335
+#: crates/fuu-core/src/engine.rs:341
 msgid "No OAuth client ID for {0} is set up ({1})"
 msgstr "{0}의 OAuth 클라이언트 ID가 설정되지 않았습니다({1})"
 
-#: crates/fuu-core/src/engine.rs:340
+#: crates/fuu-core/src/engine.rs:346
 msgid "No sign-in found. Please sign in again"
 msgstr "로그인 정보가 없습니다. 다시 로그인하세요"
 
-#: crates/fuu-core/src/engine.rs:351
+#: crates/fuu-core/src/engine.rs:357
 msgid "The sign-in has expired or was revoked ({0})"
 msgstr "로그인이 만료되었거나 취소되었습니다({0})"
 
-#: crates/fuu-core/src/engine.rs:417
+#: crates/fuu-core/src/engine.rs:423
 msgid "Could not save the signature: {0}"
 msgstr "서명을 저장할 수 없습니다: {0}"
 
-#: crates/fuu-core/src/engine.rs:581
+#: crates/fuu-core/src/engine.rs:587
 msgid "Loading messages…"
 msgstr "메일을 불러오는 중…"
 
-#: crates/fuu-core/src/engine.rs:656
+#: crates/fuu-core/src/engine.rs:678
 msgid "No {0} folder found"
 msgstr "‘{0}’ 폴더를 찾을 수 없습니다"
 
-#: crates/fuu-core/src/engine.rs:659
+#: crates/fuu-core/src/engine.rs:681
 msgid "It is already in that folder"
 msgstr "이미 그 폴더에 있습니다"
 
-#: crates/fuu-core/src/engine.rs:700
+#: crates/fuu-core/src/engine.rs:722
 msgid "Created the archive folder “{0}”, but it is not in the folder list"
 msgstr "보관 폴더 ‘{0}’을(를) 만들었지만 폴더 목록에 없습니다"
 
-#: crates/fuu-core/src/engine.rs:705
+#: crates/fuu-core/src/engine.rs:727
 msgid "Could not create an archive folder: {0}"
 msgstr "보관 폴더를 만들 수 없습니다: {0}"
 
-#: crates/fuu-core/src/engine.rs:752
+#: crates/fuu-core/src/engine.rs:774
 msgid "Could not save to the Sent folder: {0}"
 msgstr "보낸편지함에 저장할 수 없습니다: {0}"
 
-#: crates/fuu-core/src/engine.rs:755
+#: crates/fuu-core/src/engine.rs:777
 msgid "Not saved: no Sent folder found"
 msgstr "저장하지 않음: 보낸편지함을 찾을 수 없습니다"
 
@@ -1006,7 +1010,7 @@ msgstr "IMAP 서버와 통신하지 못했습니다: {0}"
 msgid "The server did not answer (timed out)"
 msgstr "서버가 응답하지 않습니다(시간 초과)"
 
-#: crates/fuu-core/src/imap.rs:422
+#: crates/fuu-core/src/imap.rs:373 crates/fuu-core/src/imap.rs:531
 msgid "Message UID {0} not found"
 msgstr "UID {0} 메일을 찾을 수 없습니다"
 

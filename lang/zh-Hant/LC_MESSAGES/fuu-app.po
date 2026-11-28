@@ -6,11 +6,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh-Hant\n"
 
-#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:675
+#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:742
 msgid "Search"
 msgstr "搜尋"
 
-#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:801 crates/fuu-app/ui/setup.slint:194
+#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:868 crates/fuu-app/ui/setup.slint:194
 msgid "Cancel"
 msgstr "取消"
 
@@ -42,199 +42,203 @@ msgstr "大"
 msgid "Huge"
 msgstr "特大"
 
-#: crates/fuu-app/ui/main.slint:217
+#: crates/fuu-app/ui/main.slint:194
+msgid "Replied"
+msgstr "已回覆"
+
+#: crates/fuu-app/ui/main.slint:244
 msgid "Move to Inbox"
 msgstr "移回收件匣"
 
-#: crates/fuu-app/ui/main.slint:222 crates/fuu-app/src/mail.rs:724 crates/fuu-core/src/engine.rs:653
+#: crates/fuu-app/ui/main.slint:249 crates/fuu-app/src/mail.rs:762 crates/fuu-core/src/engine.rs:675
 msgid "Archive"
 msgstr "封存"
 
-#: crates/fuu-app/ui/main.slint:227 crates/fuu-app/ui/settings.slint:251
+#: crates/fuu-app/ui/main.slint:254 crates/fuu-app/ui/settings.slint:251
 msgid "Delete"
 msgstr "刪除"
 
-#: crates/fuu-app/ui/main.slint:309 crates/fuu-app/src/main.rs:599 crates/fuu-app/src/main.rs:1392 crates/fuu-app/src/main.rs:1453
+#: crates/fuu-app/ui/main.slint:376 crates/fuu-app/src/main.rs:601 crates/fuu-app/src/main.rs:1457 crates/fuu-app/src/main.rs:1518
 msgid "New message"
 msgstr "新郵件"
 
-#: crates/fuu-app/ui/main.slint:397 crates/fuu-app/src/mail.rs:650 crates/fuu-app/src/mail.rs:721 crates/fuu-core/src/engine.rs:654
+#: crates/fuu-app/ui/main.slint:464 crates/fuu-app/src/mail.rs:688 crates/fuu-app/src/mail.rs:759 crates/fuu-core/src/engine.rs:676
 msgid "Inbox"
 msgstr "收件匣"
 
-#: crates/fuu-app/ui/main.slint:398 crates/fuu-app/src/mail.rs:698
+#: crates/fuu-app/ui/main.slint:465 crates/fuu-app/src/mail.rs:736
 msgid "No account"
 msgstr "沒有帳號"
 
-#: crates/fuu-app/ui/main.slint:707
+#: crates/fuu-app/ui/main.slint:774
 msgid "Update {}"
 msgstr "更新 {}"
 
-#: crates/fuu-app/ui/main.slint:708
+#: crates/fuu-app/ui/main.slint:775
 msgid "Updating {}%"
 msgstr "正在更新 {}%"
 
-#: crates/fuu-app/ui/main.slint:709
+#: crates/fuu-app/ui/main.slint:776
 msgid "Restart to update"
 msgstr "重新啟動以更新"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:853
 msgid "Continue signing in in your browser"
 msgstr "請在瀏覽器中繼續登入"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:853
 msgid "You need to sign in again"
 msgstr "需要重新登入"
 
-#: crates/fuu-app/ui/main.slint:800
+#: crates/fuu-app/ui/main.slint:867
 msgid "Sign in"
 msgstr "登入"
 
-#: crates/fuu-app/ui/main.slint:819 crates/fuu-app/ui/main.slint:1338 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
+#: crates/fuu-app/ui/main.slint:886 crates/fuu-app/ui/main.slint:1407 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
 msgid "Add account"
 msgstr "新增帳號"
 
-#: crates/fuu-app/ui/main.slint:823
+#: crates/fuu-app/ui/main.slint:890
 msgid "Reload"
 msgstr "重新載入"
 
-#: crates/fuu-app/ui/main.slint:898
+#: crates/fuu-app/ui/main.slint:967
 msgid "Save"
 msgstr "儲存"
 
-#: crates/fuu-app/ui/main.slint:902
+#: crates/fuu-app/ui/main.slint:971
 msgid "Reply (R)"
 msgstr "回覆（R）"
 
-#: crates/fuu-app/ui/main.slint:903
+#: crates/fuu-app/ui/main.slint:972
 msgid "Reply all (A)"
 msgstr "全部回覆（A）"
 
-#: crates/fuu-app/ui/main.slint:904
+#: crates/fuu-app/ui/main.slint:973
 msgid "Forward (F)"
 msgstr "轉寄（F）"
 
-#: crates/fuu-app/ui/main.slint:906
+#: crates/fuu-app/ui/main.slint:975
 msgid "Move to Inbox (E)"
 msgstr "移回收件匣（E）"
 
-#: crates/fuu-app/ui/main.slint:907
+#: crates/fuu-app/ui/main.slint:976
 msgid "Archive (E)"
 msgstr "封存（E）"
 
-#: crates/fuu-app/ui/main.slint:908
+#: crates/fuu-app/ui/main.slint:977
 msgid "Delete (Delete)"
 msgstr "刪除（Delete）"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:988
 msgid "To: {}   CC: {}"
 msgstr "收件者：{}　副本：{}"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:988
 msgid "To: {}"
 msgstr "收件者：{}"
 
-#: crates/fuu-app/ui/main.slint:954
+#: crates/fuu-app/ui/main.slint:1023
 msgid "Remote images blocked (so the sender cannot tell you opened this)"
 msgstr "已封鎖外部圖片（以免寄件者得知你已開啟）"
 
-#: crates/fuu-app/ui/main.slint:955
+#: crates/fuu-app/ui/main.slint:1024
 msgid "Tracking images blocked"
 msgstr "已封鎖追蹤圖片"
 
-#: crates/fuu-app/ui/main.slint:973 crates/fuu-app/src/mail.rs:164 crates/fuu-app/src/mail.rs:414 crates/fuu-app/src/mail.rs:665
+#: crates/fuu-app/ui/main.slint:1042 crates/fuu-app/src/mail.rs:165 crates/fuu-app/src/mail.rs:415 crates/fuu-app/src/mail.rs:703
 msgid "Loading…"
 msgstr "正在載入…"
 
-#: crates/fuu-app/ui/main.slint:973
+#: crates/fuu-app/ui/main.slint:1042
 msgid "Show"
 msgstr "顯示"
 
-#: crates/fuu-app/ui/main.slint:1000
+#: crates/fuu-app/ui/main.slint:1069
 msgid "Copy"
 msgstr "複製"
 
-#: crates/fuu-app/ui/main.slint:1001
+#: crates/fuu-app/ui/main.slint:1070
 msgid "Select all"
 msgstr "全選"
 
-#: crates/fuu-app/ui/main.slint:1090
+#: crates/fuu-app/ui/main.slint:1159
 msgid "From"
 msgstr "寄件者"
 
-#: crates/fuu-app/ui/main.slint:1096
+#: crates/fuu-app/ui/main.slint:1165
 msgid "To"
 msgstr "收件者"
 
-#: crates/fuu-app/ui/main.slint:1115
+#: crates/fuu-app/ui/main.slint:1184
 msgid "Separate several with commas"
 msgstr "多個地址以逗號分隔"
 
-#: crates/fuu-app/ui/main.slint:1121
+#: crates/fuu-app/ui/main.slint:1190
 msgid "Not shown to other recipients"
 msgstr "不會顯示給其他收件者"
 
-#: crates/fuu-app/ui/main.slint:1123 crates/fuu-app/ui/main.slint:1123
+#: crates/fuu-app/ui/main.slint:1192 crates/fuu-app/ui/main.slint:1192
 msgid "Subject"
 msgstr "主旨"
 
-#: crates/fuu-app/ui/main.slint:1180 crates/fuu-core/src/engine.rs:723
+#: crates/fuu-app/ui/main.slint:1249 crates/fuu-core/src/engine.rs:745
 msgid "Sending…"
 msgstr "正在傳送…"
 
-#: crates/fuu-app/ui/main.slint:1180
+#: crates/fuu-app/ui/main.slint:1249
 msgid "Send"
 msgstr "傳送"
 
-#: crates/fuu-app/ui/main.slint:1207
+#: crates/fuu-app/ui/main.slint:1276
 msgid "Select a message"
 msgstr "請選擇一封郵件"
 
-#: crates/fuu-app/ui/main.slint:1209
+#: crates/fuu-app/ui/main.slint:1278
 msgid "j / k move   r reply   a reply all   f forward   e archive   c new"
 msgstr "j / k 移動　r 回覆　a 全部回覆　f 轉寄　e 封存　c 新增"
 
-#: crates/fuu-app/ui/main.slint:1333
+#: crates/fuu-app/ui/main.slint:1402
 msgid "In use"
 msgstr "使用中"
 
-#: crates/fuu-app/ui/main.slint:1337
+#: crates/fuu-app/ui/main.slint:1406
 msgid "Sign in again"
 msgstr "重新登入"
 
-#: crates/fuu-app/ui/main.slint:1364
+#: crates/fuu-app/ui/main.slint:1433
 msgid "No folders yet"
 msgstr "目前沒有資料夾"
 
-#: crates/fuu-app/ui/main.slint:1375
+#: crates/fuu-app/ui/main.slint:1444
 msgid "Open this link?"
 msgstr "要開啟這個連結嗎？"
 
-#: crates/fuu-app/ui/main.slint:1376
+#: crates/fuu-app/ui/main.slint:1445
 msgid "This URL will open in your default browser."
 msgstr "將在預設瀏覽器中開啟以下網址。"
 
-#: crates/fuu-app/ui/main.slint:1378
+#: crates/fuu-app/ui/main.slint:1447
 msgid "Open in browser"
 msgstr "在瀏覽器中開啟"
 
-#: crates/fuu-app/ui/main.slint:1384
+#: crates/fuu-app/ui/main.slint:1453
 msgid "This may be a program"
 msgstr "這可能是程式"
 
-#: crates/fuu-app/ui/main.slint:1385
+#: crates/fuu-app/ui/main.slint:1454
 msgid "Opening this kind of file runs a program. Do not save it unless you know the sender."
 msgstr "開啟這類檔案會執行程式。如果不認識寄件者，請不要儲存。"
 
-#: crates/fuu-app/ui/main.slint:1387
+#: crates/fuu-app/ui/main.slint:1456
 msgid "Save anyway"
 msgstr "仍要儲存"
 
-#: crates/fuu-app/ui/main.slint:1393
+#: crates/fuu-app/ui/main.slint:1462
 msgid "Overlap test"
 msgstr "重疊測試"
 
-#: crates/fuu-app/ui/main.slint:1394
+#: crates/fuu-app/ui/main.slint:1463
 msgid "Slint draws this dialogue. With Blitz it sits above the document; with a WebView the WebView is hidden while it shows."
 msgstr "這個對話框由 Slint 繪製。使用 Blitz 時它位於文件上方；使用 WebView 時，顯示期間會隱藏 WebView。"
 
@@ -306,7 +310,7 @@ msgstr "啟動時檢查更新"
 msgid "Looks at the GitHub releases and tells you about a new version. Updates are installed only after their signature is verified."
 msgstr "查看 GitHub 上的發行版本，有新版本時通知你。更新只有在簽章驗證通過後才會安裝。"
 
-#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:62
+#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:89
 msgid "Checking…"
 msgstr "正在檢查…"
 
@@ -386,7 +390,7 @@ msgstr "依 GNU 通用公共授權條款 v3.0 發布。"
 msgid "Built with Slint (GPLv3), Blitz (MIT / Apache-2.0) and other open-source software."
 msgstr "使用了 Slint（GPLv3）、Blitz（MIT / Apache-2.0）等開放原始碼軟體。"
 
-#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:275
+#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:277
 msgid "Edit account"
 msgstr "編輯帳號"
 
@@ -474,187 +478,187 @@ msgstr "連線並新增"
 msgid "Add with password"
 msgstr "以密碼新增"
 
-#: crates/fuu-app/src/mail.rs:132
+#: crates/fuu-app/src/mail.rs:133
 msgid "This message cannot be shown ({0})."
 msgstr "無法顯示這封郵件（{0}）。"
 
-#: crates/fuu-app/src/mail.rs:193
+#: crates/fuu-app/src/mail.rs:194
 msgid "Could not read the attachment"
 msgstr "無法讀取附件"
 
-#: crates/fuu-app/src/mail.rs:194
+#: crates/fuu-app/src/mail.rs:195
 msgid "Could not save: {0}"
 msgstr "無法儲存：{0}"
 
-#: crates/fuu-app/src/mail.rs:434
+#: crates/fuu-app/src/mail.rs:435
 msgid "Add an account and your mail appears here"
 msgstr "新增帳號後，郵件會顯示在這裡"
 
-#: crates/fuu-app/src/mail.rs:468
+#: crates/fuu-app/src/mail.rs:469
 msgid "Account settings saved"
 msgstr "帳號設定已儲存"
 
-#: crates/fuu-app/src/mail.rs:485
+#: crates/fuu-app/src/mail.rs:486
 msgid "Could not open the browser: {0}"
 msgstr "無法開啟瀏覽器：{0}"
 
-#: crates/fuu-app/src/mail.rs:541 crates/fuu-app/src/mail.rs:560
+#: crates/fuu-app/src/mail.rs:543 crates/fuu-app/src/mail.rs:562
 msgid "No messages"
 msgstr "沒有郵件"
 
-#: crates/fuu-app/src/mail.rs:579
+#: crates/fuu-app/src/mail.rs:612
 msgid "Could not load the message: {0}"
 msgstr "無法載入郵件：{0}"
 
-#: crates/fuu-app/src/mail.rs:594
+#: crates/fuu-app/src/mail.rs:627
 msgid "Loaded {0} of {1} remote images"
 msgstr "已載入 {1} 張外部圖片中的 {0} 張"
 
-#: crates/fuu-app/src/mail.rs:620
+#: crates/fuu-app/src/mail.rs:654
 msgid "Moved to Trash"
 msgstr "已移到垃圾桶"
 
-#: crates/fuu-app/src/mail.rs:621
+#: crates/fuu-app/src/mail.rs:655
 msgid "Archived"
 msgstr "已封存"
 
-#: crates/fuu-app/src/mail.rs:622
+#: crates/fuu-app/src/mail.rs:656
 msgid "Moved back to Inbox"
 msgstr "已移回收件匣"
 
-#: crates/fuu-app/src/mail.rs:629
+#: crates/fuu-app/src/mail.rs:667
 msgid "Sent ({0})"
 msgstr "已傳送（{0}）"
 
-#: crates/fuu-app/src/mail.rs:630 crates/fuu-app/src/mail.rs:723
+#: crates/fuu-app/src/mail.rs:668 crates/fuu-app/src/mail.rs:761
 msgid "Sent"
 msgstr "已傳送"
 
-#: crates/fuu-app/src/mail.rs:699
+#: crates/fuu-app/src/mail.rs:737
 msgid "Add one to get started"
 msgstr "新增一個帳號即可開始"
 
-#: crates/fuu-app/src/mail.rs:722
+#: crates/fuu-app/src/mail.rs:760
 msgid "Drafts"
 msgstr "草稿"
 
-#: crates/fuu-app/src/mail.rs:725
+#: crates/fuu-app/src/mail.rs:763
 msgid "Junk"
 msgstr "垃圾郵件"
 
-#: crates/fuu-app/src/mail.rs:726 crates/fuu-core/src/engine.rs:652
+#: crates/fuu-app/src/mail.rs:764 crates/fuu-core/src/engine.rs:674
 msgid "Trash"
 msgstr "垃圾桶"
 
-#: crates/fuu-app/src/mail.rs:779 crates/fuu-app/src/main.rs:269 crates/fuu-app/src/main.rs:445 crates/fuu-app/src/main.rs:504
+#: crates/fuu-app/src/mail.rs:818 crates/fuu-app/src/main.rs:271 crates/fuu-app/src/main.rs:447 crates/fuu-app/src/main.rs:506
 msgid "(no subject)"
 msgstr "（無主旨）"
 
-#: crates/fuu-app/src/mail.rs:963
+#: crates/fuu-app/src/mail.rs:1076
 msgid "Enter an email address"
 msgstr "請輸入電子郵件地址"
 
-#: crates/fuu-app/src/mail.rs:965
+#: crates/fuu-app/src/mail.rs:1078
 msgid "Enter a password"
 msgstr "請輸入密碼"
 
-#: crates/fuu-app/src/mail.rs:968
+#: crates/fuu-app/src/mail.rs:1081
 msgid "Fill in the server settings"
 msgstr "請填寫伺服器設定"
 
-#: crates/fuu-app/src/mail.rs:971
+#: crates/fuu-app/src/mail.rs:1084
 msgid "The port number is not valid"
 msgstr "連接埠號碼無效"
 
-#: crates/fuu-app/src/mail.rs:980 crates/fuu-app/src/mail.rs:1014
+#: crates/fuu-app/src/mail.rs:1093 crates/fuu-app/src/mail.rs:1127
 msgid "Accounts cannot be added while showing development data (start without FUU_SPIKE_FEED)"
 msgstr "顯示開發用資料時無法新增帳號（請不帶 FUU_SPIKE_FEED 啟動）"
 
-#: crates/fuu-app/src/mail.rs:1010
+#: crates/fuu-app/src/mail.rs:1123
 msgid "This address does not support signing in through the browser"
 msgstr "這個地址不支援透過瀏覽器登入"
 
-#: crates/fuu-app/src/main.rs:251
+#: crates/fuu-app/src/main.rs:253
 msgid "You can have up to 32 tabs"
 msgstr "最多可以開啟 32 個分頁"
 
-#: crates/fuu-app/src/main.rs:274
+#: crates/fuu-app/src/main.rs:276
 msgid "Settings"
 msgstr "設定"
 
-#: crates/fuu-app/src/main.rs:446
+#: crates/fuu-app/src/main.rs:448
 msgid "Attachment of “{0}”"
 msgstr "「{0}」的附件"
 
-#: crates/fuu-app/src/main.rs:564
+#: crates/fuu-app/src/main.rs:566
 msgid "Fuu is your default mail app."
 msgstr "Fuu 是你的預設郵件應用程式。"
 
-#: crates/fuu-app/src/main.rs:565
+#: crates/fuu-app/src/main.rs:567
 msgid "Email links currently open another app."
 msgstr "目前郵件連結會開啟其他應用程式。"
 
-#: crates/fuu-app/src/main.rs:566
+#: crates/fuu-app/src/main.rs:568
 msgid "Available when Fuu runs as an app (Fuu.app)."
 msgstr "以應用程式（Fuu.app）執行時可用。"
 
-#: crates/fuu-app/src/main.rs:595
+#: crates/fuu-app/src/main.rs:597
 msgid "Could not open the email link"
 msgstr "無法開啟郵件連結"
 
-#: crates/fuu-app/src/main.rs:616
+#: crates/fuu-app/src/main.rs:618
 msgid "(no account set up)"
 msgstr "（尚未設定帳號）"
 
-#: crates/fuu-app/src/main.rs:894
+#: crates/fuu-app/src/main.rs:941
 msgid "System default"
 msgstr "跟隨系統"
 
-#: crates/fuu-app/src/main.rs:918
+#: crates/fuu-app/src/main.rs:966
 msgid "Could not save settings: {0}"
 msgstr "無法儲存設定：{0}"
 
-#: crates/fuu-app/src/main.rs:1198
+#: crates/fuu-app/src/main.rs:1263
 msgid "Saved: {0}"
 msgstr "已儲存：{0}"
 
-#: crates/fuu-app/src/main.rs:1356
+#: crates/fuu-app/src/main.rs:1421
 msgid "Copied {0} characters"
 msgstr "已複製 {0} 個字元"
 
-#: crates/fuu-app/src/main.rs:1421
+#: crates/fuu-app/src/main.rs:1486
 msgid "Choose Fuu in Default apps to finish"
 msgstr "在「預設應用程式」中選擇 Fuu 即可完成"
 
-#: crates/fuu-app/src/main.rs:1465 crates/fuu-app/src/main.rs:1999
+#: crates/fuu-app/src/main.rs:1530 crates/fuu-app/src/main.rs:2085
 msgid "Reply all"
 msgstr "全部回覆"
 
-#: crates/fuu-app/src/main.rs:1465
+#: crates/fuu-app/src/main.rs:1530
 msgid "Reply"
 msgstr "回覆"
 
-#: crates/fuu-app/src/main.rs:1508
+#: crates/fuu-app/src/main.rs:1573
 msgid "Forward"
 msgstr "轉寄"
 
-#: crates/fuu-app/src/main.rs:1636
+#: crates/fuu-app/src/main.rs:1701
 msgid "Cannot send while showing development data"
 msgstr "顯示開發用資料時無法傳送"
 
-#: crates/fuu-app/src/main.rs:1638
+#: crates/fuu-app/src/main.rs:1703
 msgid "There is no account to send from"
 msgstr "沒有可用來傳送的帳號"
 
-#: crates/fuu-app/src/main.rs:1645 crates/fuu-core/src/compose.rs:443
+#: crates/fuu-app/src/main.rs:1710 crates/fuu-core/src/compose.rs:443
 msgid "Enter a recipient"
 msgstr "請輸入收件者"
 
-#: crates/fuu-app/src/main.rs:1726
+#: crates/fuu-app/src/main.rs:1791
 msgid "Could not read: {0}"
 msgstr "無法讀取：{0}"
 
-#: crates/fuu-app/src/main.rs:1728
+#: crates/fuu-app/src/main.rs:1793
 msgid "The attachments total {0}. Some servers will not accept that much"
 msgstr "附件總大小為 {0}。有些伺服器不接受這麼大的郵件"
 
@@ -734,27 +738,27 @@ msgstr "本月"
 msgid "{0} {1}"
 msgstr "{1}年{0}"
 
-#: crates/fuu-app/src/update.rs:77
+#: crates/fuu-app/src/update.rs:108
 msgid "Version {0} is available."
 msgstr "有新版本 {0}。"
 
-#: crates/fuu-app/src/update.rs:82
+#: crates/fuu-app/src/update.rs:113
 msgid "You have the latest version ({0})."
 msgstr "你使用的是最新版本（{0}）。"
 
-#: crates/fuu-app/src/update.rs:87
+#: crates/fuu-app/src/update.rs:118
 msgid "Could not check: {0}"
 msgstr "無法檢查：{0}"
 
-#: crates/fuu-app/src/update.rs:132
+#: crates/fuu-app/src/update.rs:163
 msgid "Could not download: {0}"
 msgstr "無法下載：{0}"
 
-#: crates/fuu-app/src/update.rs:139
+#: crates/fuu-app/src/update.rs:170
 msgid "Version {0} is installed. Restart to use it."
 msgstr "已安裝版本 {0}。重新啟動後即可使用。"
 
-#: crates/fuu-app/src/update.rs:141
+#: crates/fuu-app/src/update.rs:172
 msgid "Could not update: {0}"
 msgstr "無法更新：{0}"
 
@@ -914,75 +918,75 @@ msgstr "無法讀寫設定檔：{0}"
 msgid "Could not understand the settings file: {0}"
 msgstr "無法解析設定檔：{0}"
 
-#: crates/fuu-core/src/engine.rs:229 crates/fuu-core/src/engine.rs:244 crates/fuu-core/src/engine.rs:282 crates/fuu-core/src/engine.rs:449
+#: crates/fuu-core/src/engine.rs:235 crates/fuu-core/src/engine.rs:250 crates/fuu-core/src/engine.rs:288 crates/fuu-core/src/engine.rs:455
 msgid "Connecting to {0}…"
 msgstr "正在連線到 {0}…"
 
-#: crates/fuu-core/src/engine.rs:242 crates/fuu-core/src/engine.rs:713
+#: crates/fuu-core/src/engine.rs:248 crates/fuu-core/src/engine.rs:735
 msgid "Account not found"
 msgstr "找不到帳號"
 
-#: crates/fuu-core/src/engine.rs:273
+#: crates/fuu-core/src/engine.rs:279
 msgid "No OAuth provider given"
 msgstr "未指定 OAuth 提供者"
 
-#: crates/fuu-core/src/engine.rs:280
+#: crates/fuu-core/src/engine.rs:286
 msgid "{0} did not issue a refresh token"
 msgstr "{0} 沒有發出重新整理權杖"
 
-#: crates/fuu-core/src/engine.rs:298
+#: crates/fuu-core/src/engine.rs:304
 msgid "No OAuth client ID for {0} is set up. Put client_id in {1} in the settings folder"
 msgstr "尚未設定 {0} 的 OAuth 用戶端 ID。請在設定資料夾的 {1} 中寫入 client_id"
 
-#: crates/fuu-core/src/engine.rs:310
+#: crates/fuu-core/src/engine.rs:316
 msgid "Sign in to {0} in your browser…"
 msgstr "請在瀏覽器中登入 {0}…"
 
-#: crates/fuu-core/src/engine.rs:324
+#: crates/fuu-core/src/engine.rs:330
 msgid "Unknown OAuth provider"
 msgstr "不明的 OAuth 提供者"
 
-#: crates/fuu-core/src/engine.rs:335
+#: crates/fuu-core/src/engine.rs:341
 msgid "No OAuth client ID for {0} is set up ({1})"
 msgstr "尚未設定 {0} 的 OAuth 用戶端 ID（{1}）"
 
-#: crates/fuu-core/src/engine.rs:340
+#: crates/fuu-core/src/engine.rs:346
 msgid "No sign-in found. Please sign in again"
 msgstr "找不到登入資訊。請重新登入"
 
-#: crates/fuu-core/src/engine.rs:351
+#: crates/fuu-core/src/engine.rs:357
 msgid "The sign-in has expired or was revoked ({0})"
 msgstr "登入已過期或已被撤銷（{0}）"
 
-#: crates/fuu-core/src/engine.rs:417
+#: crates/fuu-core/src/engine.rs:423
 msgid "Could not save the signature: {0}"
 msgstr "無法儲存簽名：{0}"
 
-#: crates/fuu-core/src/engine.rs:581
+#: crates/fuu-core/src/engine.rs:587
 msgid "Loading messages…"
 msgstr "正在載入郵件…"
 
-#: crates/fuu-core/src/engine.rs:656
+#: crates/fuu-core/src/engine.rs:678
 msgid "No {0} folder found"
 msgstr "找不到「{0}」資料夾"
 
-#: crates/fuu-core/src/engine.rs:659
+#: crates/fuu-core/src/engine.rs:681
 msgid "It is already in that folder"
 msgstr "已經在該資料夾中"
 
-#: crates/fuu-core/src/engine.rs:700
+#: crates/fuu-core/src/engine.rs:722
 msgid "Created the archive folder “{0}”, but it is not in the folder list"
 msgstr "已建立封存資料夾「{0}」，但它沒有出現在資料夾清單中"
 
-#: crates/fuu-core/src/engine.rs:705
+#: crates/fuu-core/src/engine.rs:727
 msgid "Could not create an archive folder: {0}"
 msgstr "無法建立封存資料夾：{0}"
 
-#: crates/fuu-core/src/engine.rs:752
+#: crates/fuu-core/src/engine.rs:774
 msgid "Could not save to the Sent folder: {0}"
 msgstr "無法儲存到「寄件備份」資料夾：{0}"
 
-#: crates/fuu-core/src/engine.rs:755
+#: crates/fuu-core/src/engine.rs:777
 msgid "Not saved: no Sent folder found"
 msgstr "未儲存：找不到「寄件備份」資料夾"
 
@@ -1006,7 +1010,7 @@ msgstr "與 IMAP 伺服器通訊失敗：{0}"
 msgid "The server did not answer (timed out)"
 msgstr "伺服器沒有回應（逾時）"
 
-#: crates/fuu-core/src/imap.rs:422
+#: crates/fuu-core/src/imap.rs:373 crates/fuu-core/src/imap.rs:531
 msgid "Message UID {0} not found"
 msgstr "找不到 UID 為 {0} 的郵件"
 
