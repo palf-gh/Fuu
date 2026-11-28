@@ -10,6 +10,7 @@ members = [
     "crates/fuu-preview",
     "crates/fuu-app",
     "crates/fuu-i18n",
+    "crates/fuu-translate",
 ]
 # Needs nightly (cargo-fuzz); see fuzz/Cargo.toml.
 exclude = ["fuzz"]
@@ -30,6 +31,7 @@ fuu-render = { path = "crates/fuu-render" }
 fuu-editor = { path = "crates/fuu-editor" }
 fuu-preview = { path = "crates/fuu-preview" }
 fuu-i18n = { path = "crates/fuu-i18n" }
+fuu-translate = { path = "crates/fuu-translate" }
 
 # Heavy pixel work stays usable in debug builds and tests (PDF previews).
 [profile.dev.package.hayro]

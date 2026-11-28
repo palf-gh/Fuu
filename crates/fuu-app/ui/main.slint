@@ -351,6 +351,19 @@ export component AppWindow inherits Window {
     in property <bool> remote-blocked;
     in property <bool> remote-allowable;
     in property <bool> remote-loading;
+    // Local translation (PLaMo): the UI language can be translated into; the
+    // banner phase (0 none, 1 downloading the model, 2 translating, 3 shown
+    // translated) and its progress (0..1); the download consent dialogue.
+    in property <bool> translate-available;
+    in property <int> translate-state;
+    in property <float> translate-progress;
+    in-out property <bool> translate-consent;
+    // Download size of the chosen model, for the consent dialogue.
+    in property <string> translate-model-size;
+    // Translation models for the settings (smallest first) and the chosen one.
+    in property <[string]> translation-model-names;
+    in-out property <int> translation-model-index;
+    changed translation-model-index => { self.prefs-changed(); }
     in-out property <string> exec-warning;
     in property <string> reader-initials;
     in property <int> reader-avatar;
@@ -566,6 +579,12 @@ in property <bool> setup-oauth-waiting;
     // Preview when possible, otherwise save.
     callback open-attachment(int, bool);
     callback allow-remote();
+    callback translate();
+    callback show-original();
+    callback cancel-translation();
+    callback accept-model-download();
+    callback decline-model-download();
+    callback open-model-licence();
     callback compose-add-attachment();
     callback compose-remove-attachment(int);
     callback draft-sent(int);
@@ -971,6 +990,12 @@ callback setup-oauth-cancel();
                             IconButton { icon: @image-url("icons/reply.svg"); icon-size: 16px; tint: Theme.text-muted; tooltip: @tr("Reply (R)"); clicked => { root.reply(false); } }
                             IconButton { icon: @image-url("icons/reply-all.svg"); icon-size: 16px; tint: Theme.text-muted; tooltip: @tr("Reply all (A)"); clicked => { root.reply(true); } }
                             IconButton { icon: @image-url("icons/forward.svg"); icon-size: 16px; tint: Theme.text-muted; tooltip: @tr("Forward (F)"); clicked => { root.forward(); } }
+                            if root.translate-available: IconButton {
+                                icon: @image-url("icons/translate.svg"); icon-size: 16px;
+                                tint: root.translate-state == 3 ? Theme.accent : Theme.text-muted;
+                                tooltip: root.translate-state == 3 ? @tr("Show original") : @tr("Translate on this computer");
+                                clicked => { if (root.translate-state == 3) { root.show-original(); } else if (root.translate-state == 0) { root.translate(); } }
+                            }
                             Rectangle { width: 8px; }
                             if root.folder-role == 4 || root.folder-role == 5: IconButton { icon: @image-url("icons/inbox.svg"); icon-size: 16px; tint: Theme.text-muted; tooltip: @tr("Move to Inbox (E)"); clicked => { root.restore(); } }
                             if root.folder-role != 4 && root.folder-role != 5 && root.folder-role != 3: IconButton { icon: @image-url("icons/archive.svg"); icon-size: 16px; tint: Theme.text-muted; tooltip: @tr("Archive (E)"); clicked => { root.archive(); } }
@@ -979,7 +1004,7 @@ callback setup-oauth-cancel();
                     }
                 }
 
-                if root.has-message && !root.composing && (root.reader-to != "" || root.attachments.length > 0 || root.remote-blocked): VerticalLayout {
+                if root.has-message && !root.composing && (root.reader-to != "" || root.attachments.length > 0 || root.remote-blocked || root.translate-state != 0): VerticalLayout {
                     padding-left: 40px;
                     padding-right: 40px;
                     padding-bottom: 12px;
@@ -1006,6 +1031,45 @@ callback setup-oauth-cancel();
                                 Icon { source: @image-url("icons/paperclip.svg"); width: 13px; height: 13px; y: (parent.height - self.height) / 2; tint: attachment.executable ? Theme.close-hover : Theme.text-faint; }
                                 Text { text: attachment.name; font-size: Theme.font-s; color: Theme.text; vertical-alignment: center; overflow: elide; }
                                 Text { text: attachment.size; font-size: Theme.font-xs; color: Theme.text-faint; vertical-alignment: center; }
+                            }
+                        }
+                    }
+                    if root.translate-state != 0: Rectangle {
+                        height: 30px;
+                        border-radius: Theme.radius-m;
+                        background: Theme.field;
+                        HorizontalLayout {
+                            padding-left: 10px;
+                            padding-right: 4px;
+                            spacing: 8px;
+                            Icon { source: @image-url("icons/translate.svg"); width: 14px; height: 14px; y: (parent.height - self.height) / 2; }
+                            Text {
+                                text: root.translate-state == 1 ? @tr("Downloading the translation model… {}%", round(root.translate-progress * 100))
+                                    : root.translate-state == 2 ? @tr("Translating on this computer… {}%", round(root.translate-progress * 100))
+                                    : @tr("Machine translation by PLaMo (Built with PLaMo); it may contain mistakes");
+                                font-size: Theme.font-s;
+                                color: Theme.text-muted;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                            }
+                            Rectangle {
+                                width: translate-action.preferred-width + 20px;
+                                height: 24px;
+                                y: (parent.height - self.height) / 2;
+                                border-radius: Theme.radius-s;
+                                background: translate-area.has-hover ? Theme.hover : transparent;
+                                translate-area := TouchArea {
+                                    clicked => { if (root.translate-state == 3) { root.show-original(); } else { root.cancel-translation(); } }
+                                }
+                                translate-action := Text {
+                                    text: root.translate-state == 3 ? @tr("Show original") : @tr("Cancel");
+                                    font-size: Theme.font-s;
+                                    font-weight: 600;
+                                    color: Theme.accent;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
                             }
                         }
                     }
@@ -1334,6 +1398,8 @@ callback setup-oauth-cancel();
                     check-updates <=> root.check-updates;
                     language-names: root.language-names;
                     language-index <=> root.language-index;
+                    translation-model-names: root.translation-model-names;
+                    translation-model-index <=> root.translation-model-index;
                     update-checking: root.update-state == 4;
                     app-version: root.app-version;
                     check-update-now => { root.check-update-now(); }
@@ -1456,6 +1522,16 @@ callback setup-oauth-cancel();
         confirm-label: @tr("Save anyway");
         confirmed => { root.exec-warning = ""; root.save-attachment(-1, false); }
         cancelled => { root.exec-warning = ""; }
+    }
+
+    if root.translate-consent: Dialog {
+        title: @tr("Download the translation model?");
+        body: @tr("Fuu translates messages on this computer with PLaMo 3 Translate, so their text never leaves it. The model is downloaded once from Hugging Face ({}). It is provided by Preferred Networks under the PLaMo Community License. You can choose another size under Settings → Translation.", root.translate-model-size);
+        link-label: @tr("Read the PLaMo Community License");
+        confirm-label: @tr("Download");
+        confirmed => { root.translate-consent = false; root.accept-model-download(); }
+        cancelled => { root.translate-consent = false; root.decline-model-download(); }
+        link-clicked => { root.open-model-licence(); }
     }
 
     if root.info-dialog-open: Dialog {

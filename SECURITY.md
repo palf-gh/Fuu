@@ -145,6 +145,61 @@ one) and go through `fuu_core::mailto::parse` only.
 Tests: `fuu_core::mailto` unit tests (percent-decoding, `+`, CR/LF injection,
 `attach`, broken escapes, caps) and a registry round trip in a scratch key.
 
+## Local translation (PLaMo 3 Translate)
+
+The reader can translate the shown message on the computer itself
+(`crates/fuu-translate`, `crates/fuu-app/src/translate.rs`). Mail text never
+leaves the machine: inference is llama.cpp linked into Fuu, with no server and
+no network access.
+
+- **The models are fixed and verified.** Settings → Translation offers three
+  sizes (0.8B, the default, 2B and 8B). The first use of a model asks before
+  downloading anything; the dialogue names the size, the source (Hugging Face)
+  and the PLaMo Community License. Each file is pinned in the source
+  (`fuu_core::model::TRANSLATION_MODELS`): a Hugging Face revision hash, the
+  exact size and the SHA-256; an unknown id in `prefs.toml` falls back to the
+  default model. It is written to `<name>.part`, resumed with a Range
+  request after an interruption, and renamed into place only when size and
+  hash match; anything else is deleted. Only HTTPS to `huggingface.co` and its
+  CDN (`*.hf.co`) is followed, with at most five redirects and no cookies. The
+  file is data (GGUF), never executed.
+- **No prompt injection through special tokens.** The prompt is built from
+  tokens: the PFML3 template is tokenised with special tokens parsed, the mail
+  text with special-token parsing off. A message containing `<|plamo:tag|>…`
+  therefore cannot end the input or change the target language (in testing,
+  the worst such text did was make the model stop early, so the rest of that
+  message stayed untranslated). The output is
+  detokenised without special tokens, and generation is capped (three times
+  the input plus 64 tokens, within the 8k context).
+- **Output is untrusted text.** The translation is a plain-text body passed
+  through `fuu_sanitiser::sanitise` (HTML-escaped, no resources, no remote
+  images) before the renderer sees it. It replaces the shown document only;
+  the original stays loaded and “Show original” returns to it.
+- **Libraries and GPU (Windows).** llama.cpp and ggml are DLLs beside
+  `fuu.exe`, and the ggml backends (Vulkan and CPU variants) are loaded at run
+  time from that folder only (`ggml_backend_load_all_from_path` with the
+  executable's directory, never the current directory or `PATH`). The install
+  folder is the user's own (`%LOCALAPPDATA%\Fuu`), the same trust as `fuu.exe`
+  itself. Without a Vulkan driver the Vulkan backend is skipped and the CPU is
+  used. macOS uses Metal, Linux the CPU (statically linked).
+- **Labelled as machine translation.** The banner says the text is PLaMo's
+  machine translation (“Built with PLaMo”, as the licence asks) and may
+  contain mistakes.
+- **Limits.** One worker thread owns the model; only one download or
+  translation runs at a time and either can be cancelled. At most the first
+  20,000 characters of a message are translated (the user is told when the
+  rest is left out), in pieces of at most 1536 tokens; an overlong line is
+  split in halving windows so splitting stays roughly linear in its length.
+  A complete but unrenamed `.part` file is verified without a new request.
+
+Tests: `fuu_translate` unit tests (mail text stays a `Text` segment even when
+it contains PFML3 tags; chunking on paragraph, line and character
+boundaries; UI language mapping), `fuu_core::model` tests (host allow-list
+including look-alike hosts, the pinned revision), and
+`translate::tests::translations_are_escaped_text`. The end-to-end check
+`cargo run -p fuu-app --release --example plamo_check` downloads the model and
+translates samples, including an injection attempt.
+
 ## Updates
 
 The metadata check has a 30-second timeout. A separate 30-minute timeout for

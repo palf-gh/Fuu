@@ -135,6 +135,9 @@ export component SettingsView inherits Rectangle {
     callback check-update-now();
     in property <[string]> language-names;
     in-out property <int> language-index;
+    // Local translation models (smallest first) and the chosen one.
+    in property <[string]> translation-model-names;
+    in-out property <int> translation-model-index;
     in property <bool> is-default-mail-app;
     callback make-default-mail-app();
     in-out property <string> signature-text;
@@ -162,6 +165,7 @@ export component SettingsView inherits Rectangle {
             NavLink { label: @tr("Signature"); selected: root.page == 2; clicked => { root.page = 2; } }
             NavLink { label: @tr("Privacy"); selected: root.page == 3; clicked => { root.page = 3; } }
             NavLink { label: @tr("Language"); selected: root.page == 5; clicked => { root.page = 5; } }
+            NavLink { label: @tr("Translation"); selected: root.page == 6; clicked => { root.page = 6; } }
             NavLink { label: @tr("About"); selected: root.page == 4; clicked => { root.page = 4; } }
         }
 
@@ -395,6 +399,42 @@ export component SettingsView inherits Rectangle {
                             text: name;
                             font-size: Theme.font-m;
                             font-weight: i == root.language-index ? 600 : 400;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+
+            if root.page == 6: VerticalLayout {
+                spacing: 2px;
+                PageTitle { text: @tr("Translation"); }
+                Text {
+                    text: @tr("Messages are translated on this computer with PLaMo 3 Translate (Built with PLaMo). Larger models translate better but take more memory and time. A model is downloaded the first time it is used.");
+                    font-size: Theme.font-s;
+                    color: Theme.text-faint;
+                    wrap: word-wrap;
+                }
+                Rectangle { height: 10px; }
+                for name[i] in root.translation-model-names: Rectangle {
+                    height: 34px;
+                    border-radius: Theme.radius-m;
+                    background: i == root.translation-model-index ? Theme.selected : model-area.has-hover ? Theme.hover : transparent;
+                    model-area := TouchArea { clicked => { root.translation-model-index = i; } }
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        spacing: 10px;
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            y: (parent.height - self.height) / 2;
+                            border-radius: 4px;
+                            background: i == root.translation-model-index ? Theme.accent : transparent;
+                        }
+                        Text {
+                            text: name;
+                            font-size: Theme.font-m;
+                            font-weight: i == root.translation-model-index ? 600 : 400;
                             color: Theme.text;
                             vertical-alignment: center;
                         }

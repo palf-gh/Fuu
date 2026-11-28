@@ -25,6 +25,7 @@ fuu-parser.workspace = true
 fuu-editor.workspace = true
 fuu-preview.workspace = true
 fuu-i18n.workspace = true
+fuu-translate.workspace = true
 rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 slint = { version = "1.19", features = ["raw-window-handle-06", "unstable-winit-030"] }
@@ -76,7 +77,15 @@ outDir = "../../dist"
 binaries = [{ path = "fuu", main = true }]
 # Regenerate with `cargo run -p fuu-app --example make_icons`.
 icons = ["icons/app/fuu.icns", "icons/app/fuu.ico", "icons/app/fuu-32.png", "icons/app/fuu-128.png", "icons/app/fuu-256.png"]
-resources = ["../../README.md", "../../LICENSE"]
+resources = [
+    "../../README.md",
+    "../../LICENSE",
+    # Windows: llama.cpp/ggml libraries and the run-time-loaded backends (Vulkan,
+    # CPU variants) beside fuu.exe. The release job builds for an explicit
+    # target, local builds do not; nothing matches on other platforms.
+    { src = "../../target/x86_64-pc-windows-msvc/release/*.dll", target = "" },
+    { src = "../../target/release/*.dll", target = "" },
+]
 
 [package.metadata.packager.nsis]
 # Per user, no administrator rights (%LOCALAPPDATA%\Fuu).

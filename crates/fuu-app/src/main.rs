@@ -9,6 +9,7 @@ mod preview;
 mod samples;
 mod sections;
 mod tabs;
+mod translate;
 mod update;
 
 use std::cell::RefCell;
@@ -440,6 +441,7 @@ fn apply_active(ui: &AppWindow, state: &SharedState, tabs: &SharedTabs) {
     ui.set_remote_blocked(false);
     ui.set_remote_allowable(false);
     ui.set_remote_loading(false);
+    ui.set_translate_state(translate::Phase::Idle as i32);
     let doc = match content {
         None => None,
         Some(TabContent::Message(r)) => Some(show_message(ui, &r)),
@@ -517,7 +519,10 @@ fn show_message(ui: &AppWindow, r: &MessageRef) -> SafeDocument {
             ui.set_remote_blocked(remote.blocked);
             ui.set_remote_allowable(remote.allowable);
             ui.set_remote_loading(remote.loading);
-            remote.doc
+            let (phase, progress, translated) = translate::view(r);
+            ui.set_translate_state(phase as i32);
+            ui.set_translate_progress(progress);
+            translated.unwrap_or(remote.doc)
         }
         Err(notice) => notice,
     }
@@ -922,9 +927,8 @@ fn apply_language(ui: &AppWindow, choice: &str) {
         "ko" => "Apple SD Gothic Neo",
         _ => "",
     }.into());
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-    let _ = ui;
     let _ = slint::select_bundled_translation(if used == "en" { "" } else { used });
+    ui.set_translate_available(translate::target().is_some());
 }
 
 /// Preferences (prefs.toml) and updates. Dummy-data and snapshot runs keep the
@@ -946,6 +950,9 @@ fn install_preferences_and_updates(ui: &AppWindow) {
     let index = fuu_i18n::LANGUAGES.iter().position(|(code, _)| *code == chosen).map_or(0, |i| i + 1);
     apply_language(ui, &chosen);
     ui.set_language_index(index as i32);
+    // Local translation model.
+    translate::choose(&prefs.translation_model);
+    translate::show_models(ui);
 
     let weak = ui.as_weak();
     ui.on_prefs_changed(move || {
@@ -955,12 +962,17 @@ fn install_preferences_and_updates(ui: &AppWindow) {
             .and_then(|i| fuu_i18n::LANGUAGES.get(i))
             .map_or(String::new(), |(code, _)| (*code).to_owned());
         apply_language(&ui, &language);
+        let model = usize::try_from(ui.get_translation_model_index()).ok().and_then(|i| fuu_core::model::TRANSLATION_MODELS.get(i));
+        if let Some(model) = model {
+            translate::choose(model.id);
+        }
         let Some(path) = path.as_deref() else { return };
         let prefs = fuu_core::config::Preferences {
             check_updates: ui.get_check_updates(),
             theme: u8::try_from(ui.get_theme_mode().clamp(0, 2)).unwrap_or(0),
             compose_html: ui.get_compose_html(),
             language,
+            translation_model: translate::chosen().id.to_owned(),
         };
         if let Err(e) = fuu_core::config::save_prefs(path, &prefs) {
             notify(&ui, tr!("Could not save settings: {0}", e), true);
@@ -1209,6 +1221,39 @@ fn main() -> Result<(), slint::PlatformError> {
             let Some(ui) = weak.upgrade() else { return };
             if matches!(tabs.borrow().active().map(|t| &t.content), Some(TabContent::Attachment(_))) {
                 apply_active(&ui, &state, &tabs);
+            }
+        });
+    }
+    {
+        // Local translation of the active message.
+        let (translate_tabs, weak) = (tabs.clone(), ui.as_weak());
+        ui.on_translate(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let Some(TabContent::Message(r)) = translate_tabs.borrow().active().map(|t| t.content.clone()) else { return };
+            if let Some(body) = mail::body_of(&r) {
+                translate::request(&ui, &r, &body.doc.text);
+            }
+        });
+        let (original_tabs, weak) = (tabs.clone(), ui.as_weak());
+        ui.on_show_original(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            if let Some(TabContent::Message(r)) = original_tabs.borrow().active().map(|t| t.content.clone()) {
+                translate::show_original(&ui, &r);
+            }
+        });
+        let weak = ui.as_weak();
+        ui.on_cancel_translation(move || {
+            if let Some(ui) = weak.upgrade() { translate::cancel(&ui); }
+        });
+        let weak = ui.as_weak();
+        ui.on_accept_model_download(move || {
+            if let Some(ui) = weak.upgrade() { translate::accept_download(&ui); }
+        });
+        ui.on_decline_model_download(translate::decline_download);
+        ui.on_open_model_licence(|| {
+            // A fixed URL from Fuu itself, not from mail content.
+            if let Err(e) = open::that_detached(fuu_core::model::PLAMO_LICENCE_URL) {
+                eprintln!("could not open the licence: {e}");
             }
         });
     }
@@ -1963,6 +2008,23 @@ fn main() -> Result<(), slint::PlatformError> {
                     "compose" => {
                         ui.invoke_row_selected(1);
                         ui.invoke_start_compose();
+                    }
+                    // Local translation: the banner over a translated message
+                    // and the first-use download dialogue.
+                    "translated" => {
+                        ui.invoke_row_selected(1);
+                        ui.set_translate_state(translate::Phase::Translated as i32);
+                    }
+                    "translation-settings" => {
+                        ui.invoke_open_settings();
+                        ui.set_settings_page(6);
+                    }
+                    "translate-download" => {
+                        ui.invoke_row_selected(1);
+                        ui.set_translate_state(translate::Phase::Downloading as i32);
+                        ui.set_translate_progress(0.37);
+                        ui.set_translate_model_size(mail::human_size(fuu_core::model::translation_model("").size).into());
+                        ui.set_translate_consent(true);
                     }
                     "tabs" => {
                         ui.invoke_row_selected(1);

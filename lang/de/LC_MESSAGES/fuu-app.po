@@ -6,11 +6,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
-#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:742
+#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:761
 msgid "Search"
 msgstr "Suchen"
 
-#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:868 crates/fuu-app/ui/setup.slint:194
+#: crates/fuu-app/ui/components.slint:406 crates/fuu-app/ui/main.slint:887 crates/fuu-app/ui/main.slint:1066 crates/fuu-app/ui/setup.slint:194
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -50,347 +50,391 @@ msgstr "Beantwortet"
 msgid "Move to Inbox"
 msgstr "In den Posteingang verschieben"
 
-#: crates/fuu-app/ui/main.slint:249 crates/fuu-app/src/mail.rs:762 crates/fuu-core/src/engine.rs:675
+#: crates/fuu-app/ui/main.slint:249 crates/fuu-app/src/mail.rs:763 crates/fuu-core/src/engine.rs:675
 msgid "Archive"
 msgstr "Archivieren"
 
-#: crates/fuu-app/ui/main.slint:254 crates/fuu-app/ui/settings.slint:251
+#: crates/fuu-app/ui/main.slint:254 crates/fuu-app/ui/settings.slint:255
 msgid "Delete"
 msgstr "Löschen"
 
-#: crates/fuu-app/ui/main.slint:376 crates/fuu-app/src/main.rs:601 crates/fuu-app/src/main.rs:1457 crates/fuu-app/src/main.rs:1518
+#: crates/fuu-app/ui/main.slint:389 crates/fuu-app/src/main.rs:606 crates/fuu-app/src/main.rs:1502 crates/fuu-app/src/main.rs:1563
 msgid "New message"
 msgstr "Neue Nachricht"
 
-#: crates/fuu-app/ui/main.slint:464 crates/fuu-app/src/mail.rs:688 crates/fuu-app/src/mail.rs:759 crates/fuu-core/src/engine.rs:676
+#: crates/fuu-app/ui/main.slint:477 crates/fuu-app/src/mail.rs:689 crates/fuu-app/src/mail.rs:760 crates/fuu-core/src/engine.rs:676
 msgid "Inbox"
 msgstr "Posteingang"
 
-#: crates/fuu-app/ui/main.slint:465 crates/fuu-app/src/mail.rs:736
+#: crates/fuu-app/ui/main.slint:478 crates/fuu-app/src/mail.rs:737
 msgid "No account"
 msgstr "Kein Konto"
 
-#: crates/fuu-app/ui/main.slint:774
+#: crates/fuu-app/ui/main.slint:793
 msgid "Update {}"
 msgstr "Aktualisieren auf {}"
 
-#: crates/fuu-app/ui/main.slint:775
+#: crates/fuu-app/ui/main.slint:794
 msgid "Updating {}%"
 msgstr "Wird aktualisiert {}%"
 
-#: crates/fuu-app/ui/main.slint:776
+#: crates/fuu-app/ui/main.slint:795
 msgid "Restart to update"
 msgstr "Zum Aktualisieren neu starten"
 
-#: crates/fuu-app/ui/main.slint:853
+#: crates/fuu-app/ui/main.slint:872
 msgid "Continue signing in in your browser"
 msgstr "Anmeldung im Browser fortsetzen"
 
-#: crates/fuu-app/ui/main.slint:853
+#: crates/fuu-app/ui/main.slint:872
 msgid "You need to sign in again"
 msgstr "Sie müssen sich erneut anmelden"
 
-#: crates/fuu-app/ui/main.slint:867
+#: crates/fuu-app/ui/main.slint:886
 msgid "Sign in"
 msgstr "Anmelden"
 
-#: crates/fuu-app/ui/main.slint:886 crates/fuu-app/ui/main.slint:1407 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
+#: crates/fuu-app/ui/main.slint:905 crates/fuu-app/ui/main.slint:1473 crates/fuu-app/ui/settings.slint:260 crates/fuu-app/ui/setup.slint:96
 msgid "Add account"
 msgstr "Konto hinzufügen"
 
-#: crates/fuu-app/ui/main.slint:890
+#: crates/fuu-app/ui/main.slint:909
 msgid "Reload"
 msgstr "Neu laden"
 
-#: crates/fuu-app/ui/main.slint:967
+#: crates/fuu-app/ui/main.slint:986
 msgid "Save"
 msgstr "Speichern"
 
-#: crates/fuu-app/ui/main.slint:971
+#: crates/fuu-app/ui/main.slint:990
 msgid "Reply (R)"
 msgstr "Antworten (R)"
 
-#: crates/fuu-app/ui/main.slint:972
+#: crates/fuu-app/ui/main.slint:991
 msgid "Reply all (A)"
 msgstr "Allen antworten (A)"
 
-#: crates/fuu-app/ui/main.slint:973
+#: crates/fuu-app/ui/main.slint:992
 msgid "Forward (F)"
 msgstr "Weiterleiten (F)"
 
-#: crates/fuu-app/ui/main.slint:975
+#: crates/fuu-app/ui/main.slint:996 crates/fuu-app/ui/main.slint:1066
+msgid "Show original"
+msgstr "Original anzeigen"
+
+#: crates/fuu-app/ui/main.slint:996
+msgid "Translate on this computer"
+msgstr "Auf diesem Computer übersetzen"
+
+#: crates/fuu-app/ui/main.slint:1000
 msgid "Move to Inbox (E)"
 msgstr "In den Posteingang verschieben (E)"
 
-#: crates/fuu-app/ui/main.slint:976
+#: crates/fuu-app/ui/main.slint:1001
 msgid "Archive (E)"
 msgstr "Archivieren (E)"
 
-#: crates/fuu-app/ui/main.slint:977
+#: crates/fuu-app/ui/main.slint:1002
 msgid "Delete (Delete)"
 msgstr "Löschen (Entf)"
 
-#: crates/fuu-app/ui/main.slint:988
+#: crates/fuu-app/ui/main.slint:1013
 msgid "To: {}   CC: {}"
 msgstr "An: {}   Cc: {}"
 
-#: crates/fuu-app/ui/main.slint:988
+#: crates/fuu-app/ui/main.slint:1013
 msgid "To: {}"
 msgstr "An: {}"
 
-#: crates/fuu-app/ui/main.slint:1023
+#: crates/fuu-app/ui/main.slint:1047
+msgid "Downloading the translation model… {}%"
+msgstr "Übersetzungsmodell wird heruntergeladen … {}%"
+
+#: crates/fuu-app/ui/main.slint:1048
+msgid "Translating on this computer… {}%"
+msgstr "Wird auf diesem Computer übersetzt … {}%"
+
+#: crates/fuu-app/ui/main.slint:1049
+msgid "Machine translation by PLaMo (Built with PLaMo); it may contain mistakes"
+msgstr "Maschinelle Übersetzung durch PLaMo (Built with PLaMo); sie kann Fehler enthalten"
+
+#: crates/fuu-app/ui/main.slint:1087
 msgid "Remote images blocked (so the sender cannot tell you opened this)"
 msgstr "Externe Bilder blockiert (damit der Absender nicht erfährt, dass Sie die Nachricht geöffnet haben)"
 
-#: crates/fuu-app/ui/main.slint:1024
+#: crates/fuu-app/ui/main.slint:1088
 msgid "Tracking images blocked"
 msgstr "Tracking-Bilder blockiert"
 
-#: crates/fuu-app/ui/main.slint:1042 crates/fuu-app/src/mail.rs:165 crates/fuu-app/src/mail.rs:415 crates/fuu-app/src/mail.rs:703
+#: crates/fuu-app/ui/main.slint:1106 crates/fuu-app/src/mail.rs:165 crates/fuu-app/src/mail.rs:416 crates/fuu-app/src/mail.rs:704
 msgid "Loading…"
 msgstr "Wird geladen …"
 
-#: crates/fuu-app/ui/main.slint:1042
+#: crates/fuu-app/ui/main.slint:1106
 msgid "Show"
 msgstr "Anzeigen"
 
-#: crates/fuu-app/ui/main.slint:1069
+#: crates/fuu-app/ui/main.slint:1133
 msgid "Copy"
 msgstr "Kopieren"
 
-#: crates/fuu-app/ui/main.slint:1070
+#: crates/fuu-app/ui/main.slint:1134
 msgid "Select all"
 msgstr "Alles auswählen"
 
-#: crates/fuu-app/ui/main.slint:1159
+#: crates/fuu-app/ui/main.slint:1223
 msgid "From"
 msgstr "Von"
 
-#: crates/fuu-app/ui/main.slint:1165
+#: crates/fuu-app/ui/main.slint:1229
 msgid "To"
 msgstr "An"
 
-#: crates/fuu-app/ui/main.slint:1184
+#: crates/fuu-app/ui/main.slint:1248
 msgid "Separate several with commas"
 msgstr "Mehrere durch Kommas trennen"
 
-#: crates/fuu-app/ui/main.slint:1190
+#: crates/fuu-app/ui/main.slint:1254
 msgid "Not shown to other recipients"
 msgstr "Wird anderen Empfängern nicht angezeigt"
 
-#: crates/fuu-app/ui/main.slint:1192 crates/fuu-app/ui/main.slint:1192
+#: crates/fuu-app/ui/main.slint:1256 crates/fuu-app/ui/main.slint:1256
 msgid "Subject"
 msgstr "Betreff"
 
-#: crates/fuu-app/ui/main.slint:1249 crates/fuu-core/src/engine.rs:745
+#: crates/fuu-app/ui/main.slint:1313 crates/fuu-core/src/engine.rs:745
 msgid "Sending…"
 msgstr "Wird gesendet …"
 
-#: crates/fuu-app/ui/main.slint:1249
+#: crates/fuu-app/ui/main.slint:1313
 msgid "Send"
 msgstr "Senden"
 
-#: crates/fuu-app/ui/main.slint:1276
+#: crates/fuu-app/ui/main.slint:1340
 msgid "Select a message"
 msgstr "Wählen Sie eine Nachricht aus"
 
-#: crates/fuu-app/ui/main.slint:1278
+#: crates/fuu-app/ui/main.slint:1342
 msgid "j / k move   r reply   a reply all   f forward   e archive   c new"
 msgstr "j / k bewegen   r antworten   a allen antworten   f weiterleiten   e archivieren   c neu"
 
-#: crates/fuu-app/ui/main.slint:1402
+#: crates/fuu-app/ui/main.slint:1468
 msgid "In use"
 msgstr "In Verwendung"
 
-#: crates/fuu-app/ui/main.slint:1406
+#: crates/fuu-app/ui/main.slint:1472
 msgid "Sign in again"
 msgstr "Erneut anmelden"
 
-#: crates/fuu-app/ui/main.slint:1433
+#: crates/fuu-app/ui/main.slint:1499
 msgid "No folders yet"
 msgstr "Noch keine Ordner"
 
-#: crates/fuu-app/ui/main.slint:1444
+#: crates/fuu-app/ui/main.slint:1510
 msgid "Open this link?"
 msgstr "Diesen Link öffnen?"
 
-#: crates/fuu-app/ui/main.slint:1445
+#: crates/fuu-app/ui/main.slint:1511
 msgid "This URL will open in your default browser."
 msgstr "Diese Adresse wird in Ihrem Standardbrowser geöffnet."
 
-#: crates/fuu-app/ui/main.slint:1447
+#: crates/fuu-app/ui/main.slint:1513
 msgid "Open in browser"
 msgstr "Im Browser öffnen"
 
-#: crates/fuu-app/ui/main.slint:1453
+#: crates/fuu-app/ui/main.slint:1519
 msgid "This may be a program"
 msgstr "Dies könnte ein Programm sein"
 
-#: crates/fuu-app/ui/main.slint:1454
+#: crates/fuu-app/ui/main.slint:1520
 msgid "Opening this kind of file runs a program. Do not save it unless you know the sender."
 msgstr "Beim Öffnen dieser Dateiart wird ein Programm ausgeführt. Speichern Sie sie nicht, wenn Sie den Absender nicht kennen."
 
-#: crates/fuu-app/ui/main.slint:1456
+#: crates/fuu-app/ui/main.slint:1522
 msgid "Save anyway"
 msgstr "Trotzdem speichern"
 
-#: crates/fuu-app/ui/main.slint:1462
+#: crates/fuu-app/ui/main.slint:1528
+msgid "Download the translation model?"
+msgstr "Übersetzungsmodell herunterladen?"
+
+#: crates/fuu-app/ui/main.slint:1529
+msgid "Fuu translates messages on this computer with PLaMo 3 Translate, so their text never leaves it. The model is downloaded once from Hugging Face ({}). It is provided by Preferred Networks under the PLaMo Community License. You can choose another size under Settings → Translation."
+msgstr "Fuu übersetzt Nachrichten mit PLaMo 3 Translate auf diesem Computer; ihr Text verlässt ihn nie. Das Modell wird einmalig von Hugging Face heruntergeladen ({}). Es wird von Preferred Networks unter der PLaMo Community License bereitgestellt. Eine andere Größe wählen Sie unter Einstellungen → Übersetzung."
+
+#: crates/fuu-app/ui/main.slint:1530
+msgid "Read the PLaMo Community License"
+msgstr "PLaMo Community License lesen"
+
+#: crates/fuu-app/ui/main.slint:1531
+msgid "Download"
+msgstr "Herunterladen"
+
+#: crates/fuu-app/ui/main.slint:1538
 msgid "Overlap test"
 msgstr "Überlappungstest"
 
-#: crates/fuu-app/ui/main.slint:1463
+#: crates/fuu-app/ui/main.slint:1539
 msgid "Slint draws this dialogue. With Blitz it sits above the document; with a WebView the WebView is hidden while it shows."
 msgstr "Slint zeichnet diesen Dialog. Mit Blitz liegt er über dem Dokument; mit einem WebView wird das WebView ausgeblendet, solange er angezeigt wird."
 
-#: crates/fuu-app/ui/settings.slint:160 crates/fuu-app/ui/settings.slint:176
+#: crates/fuu-app/ui/settings.slint:163 crates/fuu-app/ui/settings.slint:180
 msgid "General"
 msgstr "Allgemein"
 
-#: crates/fuu-app/ui/settings.slint:161 crates/fuu-app/ui/settings.slint:217 crates/fuu-app/ui/settings.slint:275
+#: crates/fuu-app/ui/settings.slint:164 crates/fuu-app/ui/settings.slint:221 crates/fuu-app/ui/settings.slint:279
 msgid "Accounts"
 msgstr "Konten"
 
-#: crates/fuu-app/ui/settings.slint:162 crates/fuu-app/ui/settings.slint:261
+#: crates/fuu-app/ui/settings.slint:165 crates/fuu-app/ui/settings.slint:265
 msgid "Signature"
 msgstr "Signatur"
 
-#: crates/fuu-app/ui/settings.slint:163 crates/fuu-app/ui/settings.slint:348
+#: crates/fuu-app/ui/settings.slint:166 crates/fuu-app/ui/settings.slint:352
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: crates/fuu-app/ui/settings.slint:164 crates/fuu-app/ui/settings.slint:371
+#: crates/fuu-app/ui/settings.slint:167 crates/fuu-app/ui/settings.slint:375
 msgid "Language"
 msgstr "Sprache"
 
-#: crates/fuu-app/ui/settings.slint:165
+#: crates/fuu-app/ui/settings.slint:168 crates/fuu-app/ui/settings.slint:411
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: crates/fuu-app/ui/settings.slint:169
 msgid "About"
 msgstr "Über"
 
-#: crates/fuu-app/ui/settings.slint:179
+#: crates/fuu-app/ui/settings.slint:183
 msgid "Theme"
 msgstr "Design"
 
-#: crates/fuu-app/ui/settings.slint:180
+#: crates/fuu-app/ui/settings.slint:184
 msgid "Follow the system, or always use the light or dark look."
 msgstr "Dem System folgen oder immer das helle oder dunkle Erscheinungsbild verwenden."
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "System"
 msgstr "System"
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "Light"
 msgstr "Hell"
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "Dark"
 msgstr "Dunkel"
 
-#: crates/fuu-app/ui/settings.slint:185
+#: crates/fuu-app/ui/settings.slint:189
 msgid "Send HTML mail"
 msgstr "HTML-Mail senden"
 
-#: crates/fuu-app/ui/settings.slint:186
+#: crates/fuu-app/ui/settings.slint:190
 msgid "Sends an HTML version made from the text alongside the plain text (tidier quotes, signature and links). Turn off to send plain text only."
 msgstr "Sendet eine aus dem Text erstellte HTML-Version zusammen mit dem reinen Text (sauberere Zitate, Signatur und Links). Deaktivieren, um nur reinen Text zu senden."
 
-#: crates/fuu-app/ui/settings.slint:191
+#: crates/fuu-app/ui/settings.slint:195
 msgid "Default mail app"
 msgstr "Standard-E-Mail-App"
 
-#: crates/fuu-app/ui/settings.slint:194
+#: crates/fuu-app/ui/settings.slint:198
 msgid "Make Fuu the default"
 msgstr "Fuu als Standard festlegen"
 
-#: crates/fuu-app/ui/settings.slint:200
+#: crates/fuu-app/ui/settings.slint:204
 msgid "Check for updates at start-up"
 msgstr "Beim Start nach Updates suchen"
 
-#: crates/fuu-app/ui/settings.slint:202
+#: crates/fuu-app/ui/settings.slint:206
 msgid "Looks at the GitHub releases and tells you about a new version. Updates are installed only after their signature is verified."
 msgstr "Prüft die Veröffentlichungen auf GitHub und meldet eine neue Version. Updates werden erst nach Prüfung ihrer Signatur installiert."
 
-#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:89
+#: crates/fuu-app/ui/settings.slint:213 crates/fuu-app/src/update.rs:89
 msgid "Checking…"
 msgstr "Wird geprüft …"
 
-#: crates/fuu-app/ui/settings.slint:209
+#: crates/fuu-app/ui/settings.slint:213
 msgid "Check now"
 msgstr "Jetzt prüfen"
 
-#: crates/fuu-app/ui/settings.slint:219
+#: crates/fuu-app/ui/settings.slint:223
 msgid "No accounts yet."
 msgstr "Noch keine Konten."
 
-#: crates/fuu-app/ui/settings.slint:242
+#: crates/fuu-app/ui/settings.slint:246
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: crates/fuu-app/ui/settings.slint:264
+#: crates/fuu-app/ui/settings.slint:268
 msgid "Add an account to give each account its own signature."
 msgstr "Fügen Sie ein Konto hinzu, um jedem Konto eine eigene Signatur zu geben."
 
-#: crates/fuu-app/ui/settings.slint:276
+#: crates/fuu-app/ui/settings.slint:280
 msgid "Each account keeps its own signature."
 msgstr "Jedes Konto hat seine eigene Signatur."
 
-#: crates/fuu-app/ui/settings.slint:307
+#: crates/fuu-app/ui/settings.slint:311
 msgid "Add the signature to new messages"
 msgstr "Signatur zu neuen Nachrichten hinzufügen"
 
-#: crates/fuu-app/ui/settings.slint:308
+#: crates/fuu-app/ui/settings.slint:312
 msgid "Inserted below the text of every new message, reply and forward. Changes are saved straight away."
 msgstr "Wird unter dem Text jeder neuen Nachricht, Antwort und Weiterleitung eingefügt. Änderungen werden sofort gespeichert."
 
-#: crates/fuu-app/ui/settings.slint:338
+#: crates/fuu-app/ui/settings.slint:342
 msgid "e.g. Alex Taylor\nExample Ltd."
 msgstr "z. B. Max Mustermann\nBeispiel GmbH"
 
-#: crates/fuu-app/ui/settings.slint:351
+#: crates/fuu-app/ui/settings.slint:355
 msgid "Do not load remote images"
 msgstr "Keine externen Bilder laden"
 
-#: crates/fuu-app/ui/settings.slint:352
+#: crates/fuu-app/ui/settings.slint:356
 msgid "Blocked by default; Fuu fetches them only when you allow it for a message. Tracking pixels are never fetched."
 msgstr "Standardmäßig blockiert; Fuu lädt sie nur, wenn Sie es für eine Nachricht erlauben. Tracking-Pixel werden nie geladen."
 
-#: crates/fuu-app/ui/settings.slint:357
+#: crates/fuu-app/ui/settings.slint:361
 msgid "No remote CSS or scripts"
 msgstr "Kein externes CSS und keine Skripte"
 
-#: crates/fuu-app/ui/settings.slint:358
+#: crates/fuu-app/ui/settings.slint:362
 msgid "Only CSS known to be safe is applied to HTML mail. JavaScript never runs."
 msgstr "Auf HTML-Mails wird nur als sicher bekanntes CSS angewendet. JavaScript wird nie ausgeführt."
 
-#: crates/fuu-app/ui/settings.slint:363
+#: crates/fuu-app/ui/settings.slint:367
 msgid "Confirm before opening links"
 msgstr "Vor dem Öffnen von Links nachfragen"
 
-#: crates/fuu-app/ui/settings.slint:364
+#: crates/fuu-app/ui/settings.slint:368
 msgid "Shows the real URL, then opens it in your default browser."
 msgstr "Zeigt die tatsächliche Adresse und öffnet sie dann im Standardbrowser."
 
-#: crates/fuu-app/ui/settings.slint:373
+#: crates/fuu-app/ui/settings.slint:377
 msgid "Translations other than Japanese are made by AI. Corrections are welcome on GitHub."
 msgstr "Übersetzungen außer Japanisch wurden von einer KI erstellt. Korrekturen auf GitHub sind willkommen."
 
-#: crates/fuu-app/ui/settings.slint:415
+#: crates/fuu-app/ui/settings.slint:413
+msgid "Messages are translated on this computer with PLaMo 3 Translate (Built with PLaMo). Larger models translate better but take more memory and time. A model is downloaded the first time it is used."
+msgstr "Nachrichten werden mit PLaMo 3 Translate auf diesem Computer übersetzt (Built with PLaMo). Größere Modelle übersetzen besser, brauchen aber mehr Speicher und Zeit. Ein Modell wird beim ersten Gebrauch heruntergeladen."
+
+#: crates/fuu-app/ui/settings.slint:455
 msgid "Version {}"
 msgstr "Version {}"
 
-#: crates/fuu-app/ui/settings.slint:417
+#: crates/fuu-app/ui/settings.slint:457
 msgid "A minimal mail client with just what you need."
 msgstr "Ein minimalistischer Mail-Client mit dem Nötigsten."
 
-#: crates/fuu-app/ui/settings.slint:418
+#: crates/fuu-app/ui/settings.slint:458
 msgid "Distributed under the GNU General Public License v3.0."
 msgstr "Veröffentlicht unter der GNU General Public License v3.0."
 
-#: crates/fuu-app/ui/settings.slint:419
+#: crates/fuu-app/ui/settings.slint:459
 msgid "Built with Slint (GPLv3), Blitz (MIT / Apache-2.0) and other open-source software."
 msgstr "Erstellt mit Slint (GPLv3), Blitz (MIT / Apache-2.0) und weiterer Open-Source-Software."
 
-#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:277
+#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:278
 msgid "Edit account"
 msgstr "Konto bearbeiten"
 
@@ -482,183 +526,183 @@ msgstr "Mit Passwort hinzufügen"
 msgid "This message cannot be shown ({0})."
 msgstr "Diese Nachricht kann nicht angezeigt werden ({0})."
 
-#: crates/fuu-app/src/mail.rs:194
+#: crates/fuu-app/src/mail.rs:195
 msgid "Could not read the attachment"
 msgstr "Der Anhang konnte nicht gelesen werden"
 
-#: crates/fuu-app/src/mail.rs:195
+#: crates/fuu-app/src/mail.rs:196
 msgid "Could not save: {0}"
 msgstr "Speichern fehlgeschlagen: {0}"
 
-#: crates/fuu-app/src/mail.rs:435
+#: crates/fuu-app/src/mail.rs:436
 msgid "Add an account and your mail appears here"
 msgstr "Fügen Sie ein Konto hinzu, dann erscheinen hier Ihre Nachrichten"
 
-#: crates/fuu-app/src/mail.rs:469
+#: crates/fuu-app/src/mail.rs:470
 msgid "Account settings saved"
 msgstr "Kontoeinstellungen gespeichert"
 
-#: crates/fuu-app/src/mail.rs:486
+#: crates/fuu-app/src/mail.rs:487
 msgid "Could not open the browser: {0}"
 msgstr "Browser konnte nicht geöffnet werden: {0}"
 
-#: crates/fuu-app/src/mail.rs:543 crates/fuu-app/src/mail.rs:562
+#: crates/fuu-app/src/mail.rs:544 crates/fuu-app/src/mail.rs:563
 msgid "No messages"
 msgstr "Keine Nachrichten"
 
-#: crates/fuu-app/src/mail.rs:612
+#: crates/fuu-app/src/mail.rs:613
 msgid "Could not load the message: {0}"
 msgstr "Nachricht konnte nicht geladen werden: {0}"
 
-#: crates/fuu-app/src/mail.rs:627
+#: crates/fuu-app/src/mail.rs:628
 msgid "Loaded {0} of {1} remote images"
 msgstr "{0} von {1} externen Bildern geladen"
 
-#: crates/fuu-app/src/mail.rs:654
+#: crates/fuu-app/src/mail.rs:655
 msgid "Moved to Trash"
 msgstr "In den Papierkorb verschoben"
 
-#: crates/fuu-app/src/mail.rs:655
+#: crates/fuu-app/src/mail.rs:656
 msgid "Archived"
 msgstr "Archiviert"
 
-#: crates/fuu-app/src/mail.rs:656
+#: crates/fuu-app/src/mail.rs:657
 msgid "Moved back to Inbox"
 msgstr "Zurück in den Posteingang verschoben"
 
-#: crates/fuu-app/src/mail.rs:667
+#: crates/fuu-app/src/mail.rs:668
 msgid "Sent ({0})"
 msgstr "Gesendet ({0})"
 
-#: crates/fuu-app/src/mail.rs:668 crates/fuu-app/src/mail.rs:761
+#: crates/fuu-app/src/mail.rs:669 crates/fuu-app/src/mail.rs:762
 msgid "Sent"
 msgstr "Gesendet"
 
-#: crates/fuu-app/src/mail.rs:737
+#: crates/fuu-app/src/mail.rs:738
 msgid "Add one to get started"
 msgstr "Fügen Sie eines hinzu, um loszulegen"
 
-#: crates/fuu-app/src/mail.rs:760
+#: crates/fuu-app/src/mail.rs:761
 msgid "Drafts"
 msgstr "Entwürfe"
 
-#: crates/fuu-app/src/mail.rs:763
+#: crates/fuu-app/src/mail.rs:764
 msgid "Junk"
 msgstr "Spam"
 
-#: crates/fuu-app/src/mail.rs:764 crates/fuu-core/src/engine.rs:674
+#: crates/fuu-app/src/mail.rs:765 crates/fuu-core/src/engine.rs:674
 msgid "Trash"
 msgstr "Papierkorb"
 
-#: crates/fuu-app/src/mail.rs:818 crates/fuu-app/src/main.rs:271 crates/fuu-app/src/main.rs:447 crates/fuu-app/src/main.rs:506
+#: crates/fuu-app/src/mail.rs:819 crates/fuu-app/src/main.rs:272 crates/fuu-app/src/main.rs:449 crates/fuu-app/src/main.rs:508
 msgid "(no subject)"
 msgstr "(kein Betreff)"
 
-#: crates/fuu-app/src/mail.rs:1076
+#: crates/fuu-app/src/mail.rs:1077
 msgid "Enter an email address"
 msgstr "Geben Sie eine E-Mail-Adresse ein"
 
-#: crates/fuu-app/src/mail.rs:1078
+#: crates/fuu-app/src/mail.rs:1079
 msgid "Enter a password"
 msgstr "Geben Sie ein Passwort ein"
 
-#: crates/fuu-app/src/mail.rs:1081
+#: crates/fuu-app/src/mail.rs:1082
 msgid "Fill in the server settings"
 msgstr "Füllen Sie die Servereinstellungen aus"
 
-#: crates/fuu-app/src/mail.rs:1084
+#: crates/fuu-app/src/mail.rs:1085
 msgid "The port number is not valid"
 msgstr "Die Portnummer ist ungültig"
 
-#: crates/fuu-app/src/mail.rs:1093 crates/fuu-app/src/mail.rs:1127
+#: crates/fuu-app/src/mail.rs:1094 crates/fuu-app/src/mail.rs:1128
 msgid "Accounts cannot be added while showing development data (start without FUU_SPIKE_FEED)"
 msgstr "Konten können nicht hinzugefügt werden, während Entwicklungsdaten angezeigt werden (ohne FUU_SPIKE_FEED starten)"
 
-#: crates/fuu-app/src/mail.rs:1123
+#: crates/fuu-app/src/mail.rs:1124
 msgid "This address does not support signing in through the browser"
 msgstr "Diese Adresse unterstützt keine Anmeldung über den Browser"
 
-#: crates/fuu-app/src/main.rs:253
+#: crates/fuu-app/src/main.rs:254
 msgid "You can have up to 32 tabs"
 msgstr "Sie können bis zu 32 Tabs öffnen"
 
-#: crates/fuu-app/src/main.rs:276
+#: crates/fuu-app/src/main.rs:277
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: crates/fuu-app/src/main.rs:448
+#: crates/fuu-app/src/main.rs:450
 msgid "Attachment of “{0}”"
 msgstr "Anhang von „{0}“"
 
-#: crates/fuu-app/src/main.rs:566
+#: crates/fuu-app/src/main.rs:571
 msgid "Fuu is your default mail app."
 msgstr "Fuu ist Ihre Standard-E-Mail-App."
 
-#: crates/fuu-app/src/main.rs:567
+#: crates/fuu-app/src/main.rs:572
 msgid "Email links currently open another app."
 msgstr "E-Mail-Links öffnen derzeit eine andere App."
 
-#: crates/fuu-app/src/main.rs:568
+#: crates/fuu-app/src/main.rs:573
 msgid "Available when Fuu runs as an app (Fuu.app)."
 msgstr "Verfügbar, wenn Fuu als App läuft (Fuu.app)."
 
-#: crates/fuu-app/src/main.rs:597
+#: crates/fuu-app/src/main.rs:602
 msgid "Could not open the email link"
 msgstr "Der E-Mail-Link konnte nicht geöffnet werden"
 
-#: crates/fuu-app/src/main.rs:618
+#: crates/fuu-app/src/main.rs:623
 msgid "(no account set up)"
 msgstr "(kein Konto eingerichtet)"
 
-#: crates/fuu-app/src/main.rs:941
+#: crates/fuu-app/src/main.rs:945
 msgid "System default"
 msgstr "Systemstandard"
 
-#: crates/fuu-app/src/main.rs:966
+#: crates/fuu-app/src/main.rs:978
 msgid "Could not save settings: {0}"
 msgstr "Einstellungen konnten nicht gespeichert werden: {0}"
 
-#: crates/fuu-app/src/main.rs:1263
+#: crates/fuu-app/src/main.rs:1308
 msgid "Saved: {0}"
 msgstr "Gespeichert: {0}"
 
-#: crates/fuu-app/src/main.rs:1421
+#: crates/fuu-app/src/main.rs:1466
 msgid "Copied {0} characters"
 msgstr "{0} Zeichen kopiert"
 
-#: crates/fuu-app/src/main.rs:1486
+#: crates/fuu-app/src/main.rs:1531
 msgid "Choose Fuu in Default apps to finish"
 msgstr "Wählen Sie Fuu unter „Standard-Apps“, um abzuschließen"
 
-#: crates/fuu-app/src/main.rs:1530 crates/fuu-app/src/main.rs:2085
+#: crates/fuu-app/src/main.rs:1575 crates/fuu-app/src/main.rs:2142
 msgid "Reply all"
 msgstr "Allen antworten"
 
-#: crates/fuu-app/src/main.rs:1530
+#: crates/fuu-app/src/main.rs:1575
 msgid "Reply"
 msgstr "Antworten"
 
-#: crates/fuu-app/src/main.rs:1573
+#: crates/fuu-app/src/main.rs:1618
 msgid "Forward"
 msgstr "Weiterleiten"
 
-#: crates/fuu-app/src/main.rs:1701
+#: crates/fuu-app/src/main.rs:1746
 msgid "Cannot send while showing development data"
 msgstr "Senden ist nicht möglich, während Entwicklungsdaten angezeigt werden"
 
-#: crates/fuu-app/src/main.rs:1703
+#: crates/fuu-app/src/main.rs:1748
 msgid "There is no account to send from"
 msgstr "Es gibt kein Konto zum Senden"
 
-#: crates/fuu-app/src/main.rs:1710 crates/fuu-core/src/compose.rs:443
+#: crates/fuu-app/src/main.rs:1755 crates/fuu-core/src/compose.rs:443
 msgid "Enter a recipient"
 msgstr "Geben Sie einen Empfänger ein"
 
-#: crates/fuu-app/src/main.rs:1791
+#: crates/fuu-app/src/main.rs:1836
 msgid "Could not read: {0}"
 msgstr "Konnte nicht gelesen werden: {0}"
 
-#: crates/fuu-app/src/main.rs:1793
+#: crates/fuu-app/src/main.rs:1838
 msgid "The attachments total {0}. Some servers will not accept that much"
 msgstr "Die Anhänge sind zusammen {0} groß. Manche Server nehmen so viel nicht an"
 
@@ -737,6 +781,38 @@ msgstr "Diesen Monat"
 #: crates/fuu-app/src/sections.rs:44
 msgid "{0} {1}"
 msgstr "{0} {1}"
+
+#: crates/fuu-app/src/translate.rs:81
+msgid "{0} ({1}, downloaded)"
+msgstr "{0} ({1}, heruntergeladen)"
+
+#: crates/fuu-app/src/translate.rs:83
+msgid "{0} ({1} to download)"
+msgstr "{0} ({1} herunterzuladen)"
+
+#: crates/fuu-app/src/translate.rs:137
+msgid "No folder for application data"
+msgstr "Kein Ordner für Anwendungsdaten"
+
+#: crates/fuu-app/src/translate.rs:174
+msgid "Could not download the translation model: {0}"
+msgstr "Übersetzungsmodell konnte nicht heruntergeladen werden: {0}"
+
+#: crates/fuu-app/src/translate.rs:191
+msgid "The translation model is not installed"
+msgstr "Das Übersetzungsmodell ist nicht installiert"
+
+#: crates/fuu-app/src/translate.rs:192
+msgid "Could not load the translation model: {0}"
+msgstr "Übersetzungsmodell konnte nicht geladen werden: {0}"
+
+#: crates/fuu-app/src/translate.rs:231
+msgid "This message is long: only its beginning was translated"
+msgstr "Die Nachricht ist lang: Nur ihr Anfang wurde übersetzt"
+
+#: crates/fuu-app/src/translate.rs:236
+msgid "Could not translate: {0}"
+msgstr "Übersetzung nicht möglich: {0}"
 
 #: crates/fuu-app/src/update.rs:108
 msgid "Version {0} is available."
@@ -1013,6 +1089,26 @@ msgstr "Der Server antwortet nicht (Zeitüberschreitung)"
 #: crates/fuu-core/src/imap.rs:373 crates/fuu-core/src/imap.rs:531
 msgid "Message UID {0} not found"
 msgstr "Nachricht mit UID {0} nicht gefunden"
+
+#: crates/fuu-core/src/model.rs:97
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: crates/fuu-core/src/model.rs:136
+msgid "Could not set up a secure connection"
+msgstr "Sichere Verbindung konnte nicht eingerichtet werden"
+
+#: crates/fuu-core/src/model.rs:194
+msgid "Download failed (HTTP {0})"
+msgstr "Download fehlgeschlagen (HTTP {0})"
+
+#: crates/fuu-core/src/model.rs:207
+msgid "The downloaded model is larger than expected"
+msgstr "Das heruntergeladene Modell ist größer als erwartet"
+
+#: crates/fuu-core/src/model.rs:226
+msgid "The downloaded model failed verification; please try again"
+msgstr "Das heruntergeladene Modell hat die Prüfung nicht bestanden; bitte erneut versuchen"
 
 #: crates/fuu-core/src/oauth.rs:143
 msgid "You need to sign in again ({0})"

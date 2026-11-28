@@ -38,6 +38,8 @@ Pick the file for your system from [Releases](https://github.com/palf-gh/Fuu/rel
 - A compose window with bold, lists and the like
 - New mail in the inbox appears by itself (IMAP IDLE)
 - The list is grouped by date; archive and delete straight from the list, and move mail back from Trash to the inbox
+- Replied messages are marked, and only messages that are part of an exchange can be expanded to show the conversation
+- Translation of messages with PLaMo 3 Translate, done entirely on this computer, on the GPU when one can be used
 - Opens email links (`mailto:`) and can be your default mail app
 - Checks for new versions and updates itself after verifying the signature
 
@@ -46,6 +48,19 @@ Pick the file for your system from [Releases](https://github.com/palf-gh/Fuu/rel
 Fuu is available in English, Japanese, Chinese (Simplified and Traditional), Korean, Portuguese (Brazil), Spanish (Spain and Latin America), German, French and Indonesian. It follows your system language, and you can switch under Settings → Language.
 
 The translations other than Japanese, and the README in each language, were made with AI. If you notice anything unnatural or wrong, please tell us in an issue or a pull request. The translation files are in [`lang/`](lang).
+
+## Translation
+
+Press the translate button in the reader to translate the shown message into Fuu's display language. Fuu uses PLaMo 3 Translate, a translation model by Preferred Networks, and runs it inside Fuu. The message text is never sent anywhere.
+
+- Choose the model under Settings → Translation: 0.8B (the default, about 0.6 GB), 2B (about 1.8 GB) or 8B (about 5.3 GB). Larger models translate better but take more memory and time.
+- The first time, Fuu asks before downloading the model from Hugging Face. It checks by hash that the file is the expected version before using it.
+- macOS uses the GPU (Metal). Windows uses a GPU with Vulkan support when there is one, and the CPU otherwise. The first translation on a GPU takes a while to prepare, sometimes several seconds to over ten. Linux uses the CPU for now.
+- The translation is shown as plain text without the original layout. "Show original" switches back at any time.
+- The model is provided under the PLaMo Community License. The result is machine translation and may contain mistakes.
+- The model does not support Portuguese, so the translate button is hidden when the display language is Portuguese.
+
+Built with PLaMo
 
 ## Keyboard shortcuts
 
