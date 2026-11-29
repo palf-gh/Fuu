@@ -46,6 +46,14 @@ jobs:
         # over 260 characters, which libgit2 checks out only with this set.
         if: runner.os == 'Windows'
         run: git config --global core.longpaths true
+      - name: Short target directory (Windows)
+        # llama.cpp's vulkan-shaders-gen try-compile under
+        # target\x86_64-pc-windows-msvc\release\build\... exceeds the 260-character
+        # path limit of cl.exe. fuu-translate stages the DLLs for packaging
+        # under the workspace's target\llama-dlls regardless.
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"CARGO_TARGET_DIR=C:\t" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8'
       - name: Ninja for llama.cpp (Windows)
         # The Visual Studio generator runs llama.cpp's vulkan-shaders-gen
         # steps out of order in parallel builds; Ninja does not.

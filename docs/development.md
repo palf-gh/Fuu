@@ -61,8 +61,12 @@ run time. Once per machine:
   with this set.
 
 `fuu-translate`'s build script copies the DLLs (`llama.dll`, `ggml*.dll`, the
-CPU variants and `ggml-vulkan.dll`) beside the executables in `target/<profile>`;
-`cargo packager` bundles them from there. Fuu does not start without the first
+CPU variants and `ggml-vulkan.dll`) beside the executables in `target/<profile>`
+and into `target/llama-dlls/<profile>` under the workspace, where `cargo packager`
+bundles them from whatever `CARGO_TARGET_DIR` is. The release job builds in
+`C:\t` because llama.cpp's shader-generator try-compile under
+`target\x86_64-pc-windows-msvc\release\build\...` exceeds the 260-character
+path limit of `cl.exe`. Fuu does not start without the first
 three. `cargo run -p fuu-app --release --example plamo_check -- 0.8b` downloads
 that model once and translates a few samples (`FUU_LLAMA_LOG=1` shows which
 device is used). The first translations on a GPU are slow while the driver

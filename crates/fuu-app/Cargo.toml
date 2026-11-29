@@ -81,10 +81,9 @@ resources = [
     "../../README.md",
     "../../LICENSE",
     # Windows: llama.cpp/ggml libraries and the run-time-loaded backends (Vulkan,
-    # CPU variants) beside fuu.exe. The release job builds for an explicit
-    # target, local builds do not; nothing matches on other platforms.
-    { src = "../../target/x86_64-pc-windows-msvc/release/*.dll", target = "" },
-    { src = "../../target/release/*.dll", target = "" },
+    # CPU variants) beside fuu.exe, staged by fuu-translate's build script
+    # whatever CARGO_TARGET_DIR is; nothing matches on other platforms.
+    { src = "../../target/llama-dlls/release/*.dll", target = "" },
 ]
 
 [package.metadata.packager.nsis]
