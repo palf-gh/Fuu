@@ -7,6 +7,7 @@ pub mod config;
 pub mod engine;
 pub mod imap;
 pub mod mailto;
+pub mod model;
 pub mod oauth;
 pub mod remote;
 pub mod secrets;

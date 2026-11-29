@@ -38,6 +38,8 @@ Elige el archivo para tu sistema en [Releases](https://github.com/palf-gh/Fuu/re
 - Una ventana de redacción con negrita, listas y similares
 - Los correos nuevos de la bandeja de entrada aparecen solos (IMAP IDLE)
 - La lista se agrupa por fecha; archiva y elimina directamente desde la lista, y regresa correos de la Papelera a la bandeja de entrada
+- Los mensajes respondidos llevan una marca, y solo los mensajes que forman parte de un intercambio se pueden desplegar para ver la conversación
+- Traducción de mensajes con PLaMo 3 Translate, hecha por completo en esta computadora, con la GPU cuando se puede usar
 - Abre enlaces de correo (`mailto:`) y puede ser tu aplicación de correo predeterminada
 - Busca versiones nuevas y se actualiza después de verificar la firma
 
@@ -46,6 +48,19 @@ Elige el archivo para tu sistema en [Releases](https://github.com/palf-gh/Fuu/re
 Fuu está disponible en inglés, japonés, chino (simplificado y tradicional), coreano, portugués (Brasil), español (España y Latinoamérica), alemán, francés e indonesio. Sigue el idioma del sistema, y puedes cambiarlo en Configuración → Idioma.
 
 Las traducciones distintas del japonés y el README de cada idioma se hicieron con IA. Si notas algo poco natural o incorrecto, avísanos con un issue o un pull request. Los archivos de traducción están en [`lang/`](lang).
+
+## Traducción
+
+Pulsa el botón de traducir del lector para traducir el mensaje mostrado al idioma de Fuu. Fuu usa PLaMo 3 Translate, un modelo de traducción de Preferred Networks, y lo ejecuta dentro de Fuu. El texto del mensaje no se envía a ningún sitio.
+
+- El modelo se elige en Configuración → Traducción: 0.8B (el predeterminado, unos 0,6 GB), 2B (unos 1,8 GB) u 8B (unos 5,3 GB). Los modelos más grandes traducen mejor, pero usan más memoria y tiempo.
+- La primera vez, Fuu pregunta antes de descargar el modelo desde Hugging Face. Antes de usarlo, comprueba con un hash que el archivo sea la versión esperada.
+- macOS usa la GPU (Metal). Windows usa una GPU compatible con Vulkan si la hay y, si no, la CPU. La primera traducción en una GPU tarda en prepararse, a veces de varios a más de diez segundos. Linux usa por ahora solo la CPU.
+- La traducción se muestra como texto sin el diseño original. «Ver original» vuelve atrás en cualquier momento.
+- El modelo se ofrece bajo la PLaMo Community License. El resultado es una traducción automática y puede contener errores.
+- El modelo no admite el portugués, así que el botón de traducir no aparece cuando el idioma de la interfaz es el portugués.
+
+Built with PLaMo
 
 ## Atajos de teclado
 

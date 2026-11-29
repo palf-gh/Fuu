@@ -64,11 +64,13 @@ pub struct Preferences {
     pub compose_html: bool,
     /// UI language code (see fuu-i18n); empty follows the system.
     pub language: String,
+    /// Local translation model id (`fuu_core::model`); empty is the default.
+    pub translation_model: String,
 }
 
 impl Default for Preferences {
     fn default() -> Self {
-        Preferences { check_updates: true, theme: 0, compose_html: true, language: String::new() }
+        Preferences { check_updates: true, theme: 0, compose_html: true, language: String::new(), translation_model: String::new() }
     }
 }
 
@@ -159,7 +161,7 @@ mod tests {
         assert_eq!(load_prefs(&path), Preferences::default());
         std::fs::write(&path, "theme = 2\nfuture_key = 1\n").unwrap();
         assert_eq!(load_prefs(&path), Preferences { theme: 2, ..Preferences::default() });
-        let prefs = Preferences { check_updates: false, theme: 1, compose_html: false, language: "de".into() };
+        let prefs = Preferences { check_updates: false, theme: 1, compose_html: false, language: "de".into(), translation_model: "2b".into() };
         save_prefs(&path, &prefs).unwrap();
         assert_eq!(load_prefs(&path), prefs);
         std::fs::write(&path, "theme = \"broken").unwrap();
