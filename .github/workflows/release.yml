@@ -78,6 +78,19 @@ jobs:
       - name: Package and sign
         working-directory: crates/fuu-app
         run: cargo packager --release --target "${{ matrix.target }}" --formats "${{ matrix.formats }}"
+      - name: Installer bundles llama.cpp (Windows)
+        # fuu.exe does not start without llama.dll / ggml.dll; never publish an
+        # installer that lacks them.
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Filter 'fuu_*_x64-setup.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'installer not found in dist' }
+          $list = (& 7z l $exe.FullName) -join "`n"
+          foreach ($dll in 'llama.dll', 'ggml.dll', 'ggml-base.dll', 'ggml-vulkan.dll', 'ggml-cpu-x64.dll') {
+            if ($list -notmatch [regex]::Escape($dll)) { throw "installer lacks $dll" }
+          }
+          'llama.cpp DLLs present'
       - name: Stage files
         run: |
           set -euo pipefail
