@@ -38,6 +38,8 @@ Wählen Sie unter [Releases](https://github.com/palf-gh/Fuu/releases) die Datei 
 - Ein Verfassen-Fenster mit Fettdruck, Listen und Ähnlichem
 - Neue Mails im Posteingang erscheinen von selbst (IMAP IDLE)
 - Die Liste ist nach Datum gruppiert; archivieren und löschen Sie direkt aus der Liste und verschieben Sie Mails aus dem Papierkorb zurück in den Posteingang
+- Beantwortete Nachrichten sind markiert, und nur Nachrichten aus einem Austausch lassen sich zur Unterhaltung aufklappen
+- Übersetzung von Nachrichten mit PLaMo 3 Translate, vollständig auf diesem Computer und auf der GPU, wenn eine nutzbar ist
 - Öffnet E-Mail-Links (`mailto:`) und kann Ihre Standard-Mail-App sein
 - Sucht nach neuen Versionen und aktualisiert sich, nachdem die Signatur geprüft wurde
 
@@ -46,6 +48,19 @@ Wählen Sie unter [Releases](https://github.com/palf-gh/Fuu/releases) die Datei 
 Fuu ist auf Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Portugiesisch (Brasilien), Spanisch (Spanien und Lateinamerika), Deutsch, Französisch und Indonesisch verfügbar. Es folgt der Systemsprache, und Sie können sie unter Einstellungen → Sprache wechseln.
 
 Die Übersetzungen außer Japanisch und die README in jeder Sprache wurden mit KI erstellt. Wenn Ihnen etwas Unnatürliches oder Falsches auffällt, sagen Sie es uns bitte in einem Issue oder Pull Request. Die Übersetzungsdateien liegen in [`lang/`](lang).
+
+## Übersetzung
+
+Mit der Übersetzen-Schaltfläche im Lesebereich wird die angezeigte Nachricht in die Anzeigesprache von Fuu übersetzt. Fuu verwendet PLaMo 3 Translate, ein Übersetzungsmodell von Preferred Networks, und führt es in Fuu selbst aus. Der Nachrichtentext wird nirgendwohin gesendet.
+
+- Das Modell wählen Sie unter Einstellungen → Übersetzung: 0.8B (Standard, etwa 0,6 GB), 2B (etwa 1,8 GB) oder 8B (etwa 5,3 GB). Größere Modelle übersetzen besser, brauchen aber mehr Speicher und Zeit.
+- Beim ersten Mal fragt Fuu, bevor es das Modell von Hugging Face herunterlädt. Vor der Verwendung prüft es per Hash, dass die Datei die erwartete Version ist.
+- macOS nutzt die GPU (Metal). Windows nutzt eine GPU mit Vulkan-Unterstützung, wenn vorhanden, sonst die CPU. Die erste Übersetzung auf einer GPU braucht Vorbereitung, manchmal einige bis über zehn Sekunden. Linux nutzt vorerst nur die CPU.
+- Die Übersetzung erscheint als reiner Text ohne das ursprüngliche Layout. „Original anzeigen“ wechselt jederzeit zurück.
+- Das Modell steht unter der PLaMo Community License. Das Ergebnis ist eine maschinelle Übersetzung und kann Fehler enthalten.
+- Das Modell unterstützt kein Portugiesisch; ist Portugiesisch die Anzeigesprache, wird die Übersetzen-Schaltfläche ausgeblendet.
+
+Built with PLaMo
 
 ## Tastenkürzel
 

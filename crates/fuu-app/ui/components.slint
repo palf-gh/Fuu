@@ -350,8 +350,11 @@ export component Dialog inherits Rectangle {
     in property <string> detail;
     in property <string> confirm-label: "OK";
     in property <bool> show-cancel: true;
+    // Optional link under the detail (for example a licence), shown when set.
+    in property <string> link-label;
     callback confirmed;
     callback cancelled;
+    callback link-clicked;
     property <bool> shown;
     init => { self.shown = true; }
     background: root.shown ? Theme.scrim : Theme.scrim.transparentize(1);
@@ -385,6 +388,15 @@ export component Dialog inherits Rectangle {
                     color: Theme.text;
                     font-size: Theme.font-s;
                     vertical-alignment: center;
+                }
+            }
+            if root.link-label != "": HorizontalLayout {
+                alignment: start;
+                Text {
+                    text: root.link-label;
+                    font-size: Theme.font-s;
+                    color: Theme.accent;
+                    link-area := TouchArea { mouse-cursor: pointer; clicked => { root.link-clicked(); } }
                 }
             }
             Rectangle { height: 8px; }

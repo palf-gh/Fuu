@@ -38,6 +38,8 @@ Escolha o arquivo do seu sistema em [Releases](https://github.com/palf-gh/Fuu/re
 - Uma janela de escrita com negrito, listas e afins
 - Novos e-mails na caixa de entrada aparecem sozinhos (IMAP IDLE)
 - A lista é agrupada por data; arquive e exclua direto da lista, e devolva e-mails da Lixeira para a caixa de entrada
+- Mensagens respondidas ficam marcadas, e só as mensagens que fazem parte de uma troca podem ser expandidas para mostrar a conversa
+- Tradução de mensagens com o PLaMo 3 Translate, feita inteiramente neste computador, na GPU quando ela pode ser usada
 - Abre links de e-mail (`mailto:`) e pode ser o seu app de e-mail padrão
 - Verifica se há novas versões e se atualiza depois de conferir a assinatura
 
@@ -46,6 +48,19 @@ Escolha o arquivo do seu sistema em [Releases](https://github.com/palf-gh/Fuu/re
 O Fuu está disponível em inglês, japonês, chinês (simplificado e tradicional), coreano, português (Brasil), espanhol (Espanha e América Latina), alemão, francês e indonésio. Ele segue o idioma do sistema, e você pode trocar em Configurações → Idioma.
 
 As traduções que não são em japonês e o README de cada idioma foram feitos com IA. Se notar algo estranho ou errado, avise-nos por uma issue ou um pull request. Os arquivos de tradução ficam em [`lang/`](lang).
+
+## Tradução
+
+O botão de traduzir no leitor traduz a mensagem exibida para o idioma de exibição do Fuu. O Fuu usa o PLaMo 3 Translate, um modelo de tradução da Preferred Networks, e o executa dentro do próprio Fuu. O texto da mensagem não é enviado para lugar nenhum.
+
+- O modelo é escolhido em Configurações → Tradução: 0.8B (o padrão, cerca de 0,6 GB), 2B (cerca de 1,8 GB) ou 8B (cerca de 5,3 GB). Modelos maiores traduzem melhor, mas usam mais memória e tempo.
+- Na primeira vez, o Fuu pergunta antes de baixar o modelo do Hugging Face. Antes de usá-lo, confere por hash que o arquivo é a versão esperada.
+- O macOS usa a GPU (Metal). O Windows usa uma GPU compatível com Vulkan quando existe e, se não, a CPU. A primeira tradução numa GPU leva um tempo de preparação, às vezes de alguns a mais de dez segundos. O Linux usa por enquanto só a CPU.
+- A tradução aparece como texto simples, sem o layout original. "Mostrar original" volta a qualquer momento.
+- O modelo é fornecido sob a PLaMo Community License. O resultado é tradução automática e pode conter erros.
+- O modelo não traduz para o português, então o botão de traduzir fica oculto quando o idioma de exibição é o português.
+
+Built with PLaMo
 
 ## Atalhos de teclado
 

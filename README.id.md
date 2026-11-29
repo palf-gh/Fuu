@@ -38,6 +38,8 @@ Pilih berkas untuk sistem Anda di [Releases](https://github.com/palf-gh/Fuu/rele
 - Jendela penulisan dengan huruf tebal, daftar, dan sejenisnya
 - Email baru di kotak masuk muncul dengan sendirinya (IMAP IDLE)
 - Daftar dikelompokkan per tanggal; arsipkan dan hapus langsung dari daftar, dan kembalikan email dari Sampah ke kotak masuk
+- Pesan yang sudah dibalas diberi tanda, dan hanya pesan yang merupakan bagian dari percakapan yang bisa dibuka untuk menampilkan percakapannya
+- Terjemahan pesan dengan PLaMo 3 Translate, sepenuhnya di komputer ini, memakai GPU jika bisa
 - Membuka tautan email (`mailto:`) dan bisa menjadi aplikasi email bawaan Anda
 - Memeriksa versi baru dan memperbarui diri setelah memverifikasi tanda tangannya
 
@@ -46,6 +48,19 @@ Pilih berkas untuk sistem Anda di [Releases](https://github.com/palf-gh/Fuu/rele
 Fuu tersedia dalam bahasa Inggris, Jepang, Tionghoa (Sederhana dan Tradisional), Korea, Portugis (Brasil), Spanyol (Spanyol dan Amerika Latin), Jerman, Prancis, dan Indonesia. Fuu mengikuti bahasa sistem, dan Anda dapat menggantinya di Pengaturan → Bahasa.
 
 Terjemahan selain bahasa Jepang, serta README dalam tiap bahasa, dibuat dengan AI. Jika Anda menemukan sesuatu yang janggal atau salah, beri tahu kami lewat issue atau pull request. Berkas terjemahan ada di [`lang/`](lang).
+
+## Terjemahan
+
+Tekan tombol terjemahkan di panel baca untuk menerjemahkan pesan yang ditampilkan ke bahasa tampilan Fuu. Fuu memakai PLaMo 3 Translate, model terjemahan dari Preferred Networks, dan menjalankannya di dalam Fuu. Teks pesan tidak dikirim ke mana pun.
+
+- Model dipilih di Pengaturan → Terjemahan: 0.8B (bawaan, sekitar 0,6 GB), 2B (sekitar 1,8 GB), atau 8B (sekitar 5,3 GB). Model yang lebih besar menerjemahkan lebih baik, tetapi butuh lebih banyak memori dan waktu.
+- Saat pertama kali, Fuu bertanya sebelum mengunduh model dari Hugging Face. Sebelum dipakai, Fuu memeriksa dengan hash bahwa berkasnya adalah versi yang diharapkan.
+- macOS memakai GPU (Metal). Windows memakai GPU yang mendukung Vulkan jika ada, dan CPU jika tidak. Terjemahan pertama di GPU butuh persiapan, kadang beberapa hingga lebih dari sepuluh detik. Linux untuk saat ini hanya memakai CPU.
+- Terjemahan ditampilkan sebagai teks biasa tanpa tata letak aslinya. "Tampilkan asli" mengembalikannya kapan saja.
+- Model disediakan di bawah PLaMo Community License. Hasilnya adalah terjemahan mesin dan bisa mengandung kesalahan.
+- Model tidak mendukung bahasa Portugis, jadi tombol terjemahkan disembunyikan jika bahasa tampilan adalah bahasa Portugis.
+
+Built with PLaMo
 
 ## Pintasan keyboard
 

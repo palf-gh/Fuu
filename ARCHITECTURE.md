@@ -49,10 +49,31 @@ OS locale and switches both sides together.
 
 The updater lives in `fuu-app` only (`src/update.rs`); see `SECURITY.md`.
 
+## Local translation
+
+```
+SafeDocument.text (plain text of the shown message)
+  -> fuu-translate      PLaMo 3 Translate through llama.cpp, text in / text out
+  -> ParsedMessage      one text body
+  -> Sanitiser          always runs
+  -> SafeDocument -> renderer (in place of the original, which stays loaded)
+```
+
+`fuu-translate` depends only on `llama-cpp-2`; it never sees MIME, HTML or UI
+types and does no networking. The model (0.8B, 2B or 8B, chosen in the
+settings) is fetched and verified by `fuu-core::model` on first use, after the
+user agrees. Inference runs on the GPU where llama.cpp can: Metal on macOS,
+Vulkan on Windows (ggml backends as DLLs loaded at run time, falling back to the
+CPU variant that suits the processor); Linux uses the CPU for now. `fuu-app/src/translate.rs`
+owns one worker thread that holds the loaded model for the session (reloaded
+when another size is chosen) and runs one download or translation at a time. The target is the UI language; the button is
+hidden when the model cannot translate into it. Threats: `SECURITY.md`.
+
 ## Threads
 
 - Main thread: Slint event loop and the Blitz renderer.
 - Background: a tokio runtime (one IMAP session per account in M1+).
+- `fuu-translate`: one thread for the model download and translation.
 - UI -> core: command channel. Core -> UI: `slint::invoke_from_event_loop`.
 
 ## Reader geometry

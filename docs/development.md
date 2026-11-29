@@ -11,6 +11,7 @@
 | `fuu-render` | `BodyRenderer` trait, Blitz and text renderers |
 | `fuu-preview` | Attachment previews (images, PDF and Office files to HTML) |
 | `fuu-i18n` | UI language selection and `tr!` (gettext catalogues compiled in) |
+| `fuu-translate` | Local machine translation (PLaMo 3 Translate via llama.cpp) |
 | `fuu-app` | Slint UI, updater, OS integration and wiring |
 
 See [ARCHITECTURE.md](../ARCHITECTURE.md) and [SECURITY.md](../SECURITY.md).
@@ -36,6 +37,36 @@ Building on Linux needs a C toolchain and the display development packages
 libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev`). Japanese PDF
 previews use `fonts-noto-cjk`; saving passwords needs a Secret Service (GNOME
 Keyring or KWallet).
+
+`fuu-translate` compiles llama.cpp, so every platform needs CMake, a C++
+compiler and libclang (for bindgen); Linux CI installs `clang libclang-dev cmake`.
+macOS builds with Metal. If CMake reports "unknown architecture" in a `.tbd`
+file, the Command Line Tools SDK is newer than Xcode's linker: build with
+`SDKROOT=$(xcrun --sdk macosx --show-sdk-path)`.
+
+Windows builds the GPU backend (Vulkan) and loads the ggml backends as DLLs at
+run time. Once per machine:
+
+- LLVM (`winget install LLVM.LLVM`) with `LIBCLANG_PATH` set to
+  `C:\Program Files\LLVM\bin`.
+- The Vulkan SDK (`winget install KhronosGroup.VulkanSDK`, which sets
+  `VULKAN_SDK`).
+- Ninja, with `CMAKE_GENERATOR=Ninja`. Visual Studio ships one
+  (`…\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja`); the Visual Studio
+  generator runs llama.cpp's `vulkan-shaders-gen` steps out of order and the
+  first build fails.
+- `git config --global core.longpaths true`: `llama-cpp-2` is a git dependency
+  for now (its crates.io release lacks the PLaMo 3 tokenizer) and its llama.cpp
+  submodule has paths over 260 characters, which Cargo's libgit2 checks out only
+  with this set.
+
+`fuu-translate`'s build script copies the DLLs (`llama.dll`, `ggml*.dll`, the
+CPU variants and `ggml-vulkan.dll`) beside the executables in `target/<profile>`;
+`cargo packager` bundles them from there. Fuu does not start without the first
+three. `cargo run -p fuu-app --release --example plamo_check -- 0.8b` downloads
+that model once and translates a few samples (`FUU_LLAMA_LOG=1` shows which
+device is used). The first translations on a GPU are slow while the driver
+compiles and caches its shaders.
 
 IMAP integration tests run against a local GreenMail server (never a real account):
 

@@ -91,7 +91,8 @@ pub enum Event {
     Conversation { account_id: String, folder: String, uid: u32, messages: Vec<imap::ConversationMessage> },
     ConversationFailed { account_id: String, folder: String, uid: u32, message: String },
     Moved { account_id: String, folder: String, uid: u32, target: MoveTarget },
-    Sent { account_id: String, draft_id: u64, warning: Option<String> },
+    /// `answered` is the replied-to (folder, uid) once it was flagged \Answered.
+    Sent { account_id: String, draft_id: u64, warning: Option<String>, answered: Option<(String, u32)> },
     SendFailed { draft_id: u64, message: String },
     RemoteImages { account_id: String, folder: String, uid: u32, images: Vec<Option<crate::remote::Image>> },
     /// Open this URL in the system browser to continue an OAuth sign-in.
@@ -776,15 +777,18 @@ impl Inner {
                 None => warnings.push(tr!("Not saved: no Sent folder found").into()),
             }
         }
+        let mut flagged = None;
         if let Some((folder, uid)) = answered {
-            let _ = self
+            let path = folder.clone();
+            let marked = self
                 .with_session(&account, move |s| {
-                    let folder = folder.clone();
-                    Box::pin(async move { imap::mark_answered(s, &folder, uid).await })
+                    let path = path.clone();
+                    Box::pin(async move { imap::mark_answered(s, &path, uid).await })
                 })
                 .await;
+            if marked.is_ok() { flagged = Some((folder, uid)); }
         }
         self.emit(Event::Status(String::new()));
-        self.emit(Event::Sent { account_id: account.id, draft_id, warning: (!warnings.is_empty()).then(|| warnings.join(" / ")) });
+        self.emit(Event::Sent { account_id: account.id, draft_id, warning: (!warnings.is_empty()).then(|| warnings.join(" / ")), answered: flagged });
     }
 }

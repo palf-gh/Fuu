@@ -38,6 +38,8 @@ Choisissez le fichier correspondant à votre système dans [Releases](https://gi
 - Une fenêtre de rédaction avec gras, listes, etc.
 - Les nouveaux messages de la boîte de réception apparaissent d’eux-mêmes (IMAP IDLE)
 - La liste est groupée par date ; archivez et supprimez directement depuis la liste, et remettez des messages de la Corbeille dans la boîte de réception
+- Les messages auxquels vous avez répondu sont marqués, et seuls les messages qui font partie d’un échange peuvent être dépliés pour afficher la conversation
+- Traduction des messages avec PLaMo 3 Translate, entièrement sur cet ordinateur, sur le GPU quand il est utilisable
 - Ouvre les liens e-mail (`mailto:`) et peut être votre app de messagerie par défaut
 - Recherche les nouvelles versions et se met à jour après vérification de la signature
 
@@ -46,6 +48,19 @@ Choisissez le fichier correspondant à votre système dans [Releases](https://gi
 Fuu est disponible en anglais, japonais, chinois (simplifié et traditionnel), coréen, portugais (Brésil), espagnol (Espagne et Amérique latine), allemand, français et indonésien. Il suit la langue du système, et vous pouvez la changer dans Réglages → Langue.
 
 Les traductions autres que le japonais, ainsi que le README de chaque langue, ont été réalisées par IA. Si vous remarquez quelque chose de peu naturel ou d’erroné, signalez-le-nous par une issue ou une pull request. Les fichiers de traduction se trouvent dans [`lang/`](lang).
+
+## Traduction
+
+Le bouton de traduction du lecteur traduit le message affiché dans la langue d’affichage de Fuu. Fuu utilise PLaMo 3 Translate, un modèle de traduction de Preferred Networks, et l’exécute dans Fuu même. Le texte du message n’est envoyé nulle part.
+
+- Le modèle se choisit dans Réglages → Traduction : 0.8B (par défaut, environ 0,6 Go), 2B (environ 1,8 Go) ou 8B (environ 5,3 Go). Les modèles plus grands traduisent mieux, mais demandent plus de mémoire et de temps.
+- La première fois, Fuu demande avant de télécharger le modèle depuis Hugging Face. Avant de l’utiliser, il vérifie par une empreinte que le fichier est la version attendue.
+- macOS utilise le GPU (Metal). Windows utilise un GPU compatible Vulkan s’il y en a un, sinon le processeur. La première traduction sur un GPU demande une préparation, parfois de quelques secondes à plus de dix. Linux utilise pour l’instant le processeur seulement.
+- La traduction s’affiche en texte brut, sans la mise en page d’origine. « Afficher l’original » revient en arrière à tout moment.
+- Le modèle est fourni sous la PLaMo Community License. Le résultat est une traduction automatique et peut contenir des erreurs.
+- Le modèle ne prend pas en charge le portugais : le bouton de traduction est masqué quand la langue d’affichage est le portugais.
+
+Built with PLaMo
 
 ## Raccourcis clavier
 

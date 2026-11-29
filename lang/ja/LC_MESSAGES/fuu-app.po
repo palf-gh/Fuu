@@ -6,11 +6,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
-#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:675
+#: crates/fuu-app/ui/components.slint:261 crates/fuu-app/ui/main.slint:761
 msgid "Search"
 msgstr "検索"
 
-#: crates/fuu-app/ui/components.slint:394 crates/fuu-app/ui/main.slint:801 crates/fuu-app/ui/setup.slint:194
+#: crates/fuu-app/ui/components.slint:406 crates/fuu-app/ui/main.slint:887 crates/fuu-app/ui/main.slint:1066 crates/fuu-app/ui/setup.slint:194
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -42,351 +42,399 @@ msgstr "大"
 msgid "Huge"
 msgstr "特大"
 
-#: crates/fuu-app/ui/main.slint:217
+#: crates/fuu-app/ui/main.slint:194
+msgid "Replied"
+msgstr "返信済み"
+
+#: crates/fuu-app/ui/main.slint:244
 msgid "Move to Inbox"
 msgstr "受信トレイに戻す"
 
-#: crates/fuu-app/ui/main.slint:222 crates/fuu-app/src/mail.rs:724 crates/fuu-core/src/engine.rs:653
+#: crates/fuu-app/ui/main.slint:249 crates/fuu-app/src/mail.rs:763 crates/fuu-core/src/engine.rs:675
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: crates/fuu-app/ui/main.slint:227 crates/fuu-app/ui/settings.slint:251
+#: crates/fuu-app/ui/main.slint:254 crates/fuu-app/ui/settings.slint:255
 msgid "Delete"
 msgstr "削除"
 
-#: crates/fuu-app/ui/main.slint:309 crates/fuu-app/src/main.rs:599 crates/fuu-app/src/main.rs:1392 crates/fuu-app/src/main.rs:1453
+#: crates/fuu-app/ui/main.slint:389 crates/fuu-app/src/main.rs:606 crates/fuu-app/src/main.rs:1502 crates/fuu-app/src/main.rs:1563
 msgid "New message"
 msgstr "新規メッセージ"
 
-#: crates/fuu-app/ui/main.slint:397 crates/fuu-app/src/mail.rs:650 crates/fuu-app/src/mail.rs:721 crates/fuu-core/src/engine.rs:654
+#: crates/fuu-app/ui/main.slint:477 crates/fuu-app/src/mail.rs:689 crates/fuu-app/src/mail.rs:760 crates/fuu-core/src/engine.rs:676
 msgid "Inbox"
 msgstr "受信トレイ"
 
-#: crates/fuu-app/ui/main.slint:398 crates/fuu-app/src/mail.rs:698
+#: crates/fuu-app/ui/main.slint:478 crates/fuu-app/src/mail.rs:737
 msgid "No account"
 msgstr "アカウントなし"
 
-#: crates/fuu-app/ui/main.slint:707
+#: crates/fuu-app/ui/main.slint:793
 msgid "Update {}"
 msgstr "更新 {}"
 
-#: crates/fuu-app/ui/main.slint:708
+#: crates/fuu-app/ui/main.slint:794
 msgid "Updating {}%"
 msgstr "更新中 {}%"
 
-#: crates/fuu-app/ui/main.slint:709
+#: crates/fuu-app/ui/main.slint:795
 msgid "Restart to update"
 msgstr "再起動して更新"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:872
 msgid "Continue signing in in your browser"
 msgstr "ブラウザでログインを続けてください"
 
-#: crates/fuu-app/ui/main.slint:786
+#: crates/fuu-app/ui/main.slint:872
 msgid "You need to sign in again"
 msgstr "再ログインが必要です"
 
-#: crates/fuu-app/ui/main.slint:800
+#: crates/fuu-app/ui/main.slint:886
 msgid "Sign in"
 msgstr "ログイン"
 
-#: crates/fuu-app/ui/main.slint:819 crates/fuu-app/ui/main.slint:1338 crates/fuu-app/ui/settings.slint:256 crates/fuu-app/ui/setup.slint:96
+#: crates/fuu-app/ui/main.slint:905 crates/fuu-app/ui/main.slint:1473 crates/fuu-app/ui/settings.slint:260 crates/fuu-app/ui/setup.slint:96
 msgid "Add account"
 msgstr "アカウントを追加"
 
-#: crates/fuu-app/ui/main.slint:823
+#: crates/fuu-app/ui/main.slint:909
 msgid "Reload"
 msgstr "再読み込み"
 
-#: crates/fuu-app/ui/main.slint:898
+#: crates/fuu-app/ui/main.slint:986
 msgid "Save"
 msgstr "保存"
 
-#: crates/fuu-app/ui/main.slint:902
+#: crates/fuu-app/ui/main.slint:990
 msgid "Reply (R)"
 msgstr "返信（R）"
 
-#: crates/fuu-app/ui/main.slint:903
+#: crates/fuu-app/ui/main.slint:991
 msgid "Reply all (A)"
 msgstr "全員に返信（A）"
 
-#: crates/fuu-app/ui/main.slint:904
+#: crates/fuu-app/ui/main.slint:992
 msgid "Forward (F)"
 msgstr "転送（F）"
 
-#: crates/fuu-app/ui/main.slint:906
+#: crates/fuu-app/ui/main.slint:996 crates/fuu-app/ui/main.slint:1066
+msgid "Show original"
+msgstr "原文を表示"
+
+#: crates/fuu-app/ui/main.slint:996
+msgid "Translate on this computer"
+msgstr "このコンピューターで翻訳"
+
+#: crates/fuu-app/ui/main.slint:1000
 msgid "Move to Inbox (E)"
 msgstr "受信トレイに戻す（E）"
 
-#: crates/fuu-app/ui/main.slint:907
+#: crates/fuu-app/ui/main.slint:1001
 msgid "Archive (E)"
 msgstr "アーカイブ（E）"
 
-#: crates/fuu-app/ui/main.slint:908
+#: crates/fuu-app/ui/main.slint:1002
 msgid "Delete (Delete)"
 msgstr "削除（Delete）"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:1013
 msgid "To: {}   CC: {}"
 msgstr "宛先: {}　CC: {}"
 
-#: crates/fuu-app/ui/main.slint:919
+#: crates/fuu-app/ui/main.slint:1013
 msgid "To: {}"
 msgstr "宛先: {}"
 
-#: crates/fuu-app/ui/main.slint:954
+#: crates/fuu-app/ui/main.slint:1047
+msgid "Downloading the translation model… {}%"
+msgstr "翻訳モデルをダウンロードしています… {}%"
+
+#: crates/fuu-app/ui/main.slint:1048
+msgid "Translating on this computer… {}%"
+msgstr "このコンピューターで翻訳しています… {}%"
+
+#: crates/fuu-app/ui/main.slint:1049
+msgid "Machine translation by PLaMo (Built with PLaMo); it may contain mistakes"
+msgstr "PLaMo による機械翻訳です（Built with PLaMo）。誤りを含むことがあります"
+
+#: crates/fuu-app/ui/main.slint:1087
 msgid "Remote images blocked (so the sender cannot tell you opened this)"
 msgstr "外部画像をブロックしました（送信者に開封を知られないため）"
 
-#: crates/fuu-app/ui/main.slint:955
+#: crates/fuu-app/ui/main.slint:1088
 msgid "Tracking images blocked"
 msgstr "追跡用の画像をブロックしました"
 
-#: crates/fuu-app/ui/main.slint:973 crates/fuu-app/src/mail.rs:164 crates/fuu-app/src/mail.rs:414 crates/fuu-app/src/mail.rs:665
+#: crates/fuu-app/ui/main.slint:1106 crates/fuu-app/src/mail.rs:165 crates/fuu-app/src/mail.rs:416 crates/fuu-app/src/mail.rs:704
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: crates/fuu-app/ui/main.slint:973
+#: crates/fuu-app/ui/main.slint:1106
 msgid "Show"
 msgstr "表示する"
 
-#: crates/fuu-app/ui/main.slint:1000
+#: crates/fuu-app/ui/main.slint:1133
 msgid "Copy"
 msgstr "コピー"
 
-#: crates/fuu-app/ui/main.slint:1001
+#: crates/fuu-app/ui/main.slint:1134
 msgid "Select all"
 msgstr "すべて選択"
 
-#: crates/fuu-app/ui/main.slint:1090
+#: crates/fuu-app/ui/main.slint:1223
 msgid "From"
 msgstr "差出人"
 
-#: crates/fuu-app/ui/main.slint:1096
+#: crates/fuu-app/ui/main.slint:1229
 msgid "To"
 msgstr "宛先"
 
-#: crates/fuu-app/ui/main.slint:1115
+#: crates/fuu-app/ui/main.slint:1248
 msgid "Separate several with commas"
 msgstr "カンマ区切りで複数"
 
-#: crates/fuu-app/ui/main.slint:1121
+#: crates/fuu-app/ui/main.slint:1254
 msgid "Not shown to other recipients"
 msgstr "他の宛先には表示されません"
 
-#: crates/fuu-app/ui/main.slint:1123 crates/fuu-app/ui/main.slint:1123
+#: crates/fuu-app/ui/main.slint:1256 crates/fuu-app/ui/main.slint:1256
 msgid "Subject"
 msgstr "件名"
 
-#: crates/fuu-app/ui/main.slint:1180 crates/fuu-core/src/engine.rs:723
+#: crates/fuu-app/ui/main.slint:1313 crates/fuu-core/src/engine.rs:745
 msgid "Sending…"
 msgstr "送信しています…"
 
-#: crates/fuu-app/ui/main.slint:1180
+#: crates/fuu-app/ui/main.slint:1313
 msgid "Send"
 msgstr "送信"
 
-#: crates/fuu-app/ui/main.slint:1207
+#: crates/fuu-app/ui/main.slint:1340
 msgid "Select a message"
 msgstr "メールを選択してください"
 
-#: crates/fuu-app/ui/main.slint:1209
+#: crates/fuu-app/ui/main.slint:1342
 msgid "j / k move   r reply   a reply all   f forward   e archive   c new"
 msgstr "j / k で移動　r 返信　a 全員に返信　f 転送　e アーカイブ　c 新規作成"
 
-#: crates/fuu-app/ui/main.slint:1333
+#: crates/fuu-app/ui/main.slint:1468
 msgid "In use"
 msgstr "使用中"
 
-#: crates/fuu-app/ui/main.slint:1337
+#: crates/fuu-app/ui/main.slint:1472
 msgid "Sign in again"
 msgstr "再ログイン"
 
-#: crates/fuu-app/ui/main.slint:1364
+#: crates/fuu-app/ui/main.slint:1499
 msgid "No folders yet"
 msgstr "フォルダーはまだありません"
 
-#: crates/fuu-app/ui/main.slint:1375
+#: crates/fuu-app/ui/main.slint:1510
 msgid "Open this link?"
 msgstr "外部リンクを開きますか？"
 
-#: crates/fuu-app/ui/main.slint:1376
+#: crates/fuu-app/ui/main.slint:1511
 msgid "This URL will open in your default browser."
 msgstr "既定のブラウザで次の URL を開きます。"
 
-#: crates/fuu-app/ui/main.slint:1378
+#: crates/fuu-app/ui/main.slint:1513
 msgid "Open in browser"
 msgstr "ブラウザで開く"
 
-#: crates/fuu-app/ui/main.slint:1384
+#: crates/fuu-app/ui/main.slint:1519
 msgid "This may be a program"
 msgstr "実行ファイルの可能性があります"
 
-#: crates/fuu-app/ui/main.slint:1385
+#: crates/fuu-app/ui/main.slint:1520
 msgid "Opening this kind of file runs a program. Do not save it unless you know the sender."
 msgstr "開くとプログラムが実行される種類のファイルです。差出人に心当たりがない場合は保存しないでください。"
 
-#: crates/fuu-app/ui/main.slint:1387
+#: crates/fuu-app/ui/main.slint:1522
 msgid "Save anyway"
 msgstr "それでも保存"
 
-#: crates/fuu-app/ui/main.slint:1393
+#: crates/fuu-app/ui/main.slint:1528
+msgid "Download the translation model?"
+msgstr "翻訳モデルをダウンロードしますか？"
+
+#: crates/fuu-app/ui/main.slint:1529
+msgid "Fuu translates messages on this computer with PLaMo 3 Translate, so their text never leaves it. The model is downloaded once from Hugging Face ({}). It is provided by Preferred Networks under the PLaMo Community License. You can choose another size under Settings → Translation."
+msgstr "Fuu は PLaMo 3 Translate を使い、このコンピューターの中でメールを翻訳します。本文が外部に送られることはありません。モデル（{}）は、初回に一度だけ Hugging Face からダウンロードします。モデルは Preferred Networks が PLaMo Community License のもとで提供しています。モデルの大きさは「設定」→「翻訳」で変えられます。"
+
+#: crates/fuu-app/ui/main.slint:1530
+msgid "Read the PLaMo Community License"
+msgstr "PLaMo Community License を読む"
+
+#: crates/fuu-app/ui/main.slint:1531
+msgid "Download"
+msgstr "ダウンロード"
+
+#: crates/fuu-app/ui/main.slint:1538
 msgid "Overlap test"
 msgstr "重なり検査"
 
-#: crates/fuu-app/ui/main.slint:1394
+#: crates/fuu-app/ui/main.slint:1539
 msgid "Slint draws this dialogue. With Blitz it sits above the document; with a WebView the WebView is hidden while it shows."
 msgstr "このダイアログは Slint が描画しています。Blitz では文書の上に重なり、WebView では表示中だけ WebView を隠します。"
 
-#: crates/fuu-app/ui/settings.slint:160 crates/fuu-app/ui/settings.slint:176
+#: crates/fuu-app/ui/settings.slint:163 crates/fuu-app/ui/settings.slint:180
 msgid "General"
 msgstr "一般"
 
-#: crates/fuu-app/ui/settings.slint:161 crates/fuu-app/ui/settings.slint:217 crates/fuu-app/ui/settings.slint:275
+#: crates/fuu-app/ui/settings.slint:164 crates/fuu-app/ui/settings.slint:221 crates/fuu-app/ui/settings.slint:279
 msgid "Accounts"
 msgstr "アカウント"
 
-#: crates/fuu-app/ui/settings.slint:162 crates/fuu-app/ui/settings.slint:261
+#: crates/fuu-app/ui/settings.slint:165 crates/fuu-app/ui/settings.slint:265
 msgid "Signature"
 msgstr "署名"
 
-#: crates/fuu-app/ui/settings.slint:163 crates/fuu-app/ui/settings.slint:348
+#: crates/fuu-app/ui/settings.slint:166 crates/fuu-app/ui/settings.slint:352
 msgid "Privacy"
 msgstr "プライバシー"
 
-#: crates/fuu-app/ui/settings.slint:164 crates/fuu-app/ui/settings.slint:371
+#: crates/fuu-app/ui/settings.slint:167 crates/fuu-app/ui/settings.slint:375
 msgid "Language"
 msgstr "言語"
 
-#: crates/fuu-app/ui/settings.slint:165
+#: crates/fuu-app/ui/settings.slint:168 crates/fuu-app/ui/settings.slint:411
+msgid "Translation"
+msgstr "翻訳"
+
+#: crates/fuu-app/ui/settings.slint:169
 msgid "About"
 msgstr "このアプリについて"
 
-#: crates/fuu-app/ui/settings.slint:179
+#: crates/fuu-app/ui/settings.slint:183
 msgid "Theme"
 msgstr "テーマ"
 
-#: crates/fuu-app/ui/settings.slint:180
+#: crates/fuu-app/ui/settings.slint:184
 msgid "Follow the system, or always use the light or dark look."
 msgstr "システムに合わせるか、明るい／暗い表示に固定します。"
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "System"
 msgstr "システム"
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "Light"
 msgstr "ライト"
 
-#: crates/fuu-app/ui/settings.slint:181
+#: crates/fuu-app/ui/settings.slint:185
 msgid "Dark"
 msgstr "ダーク"
 
-#: crates/fuu-app/ui/settings.slint:185
+#: crates/fuu-app/ui/settings.slint:189
 msgid "Send HTML mail"
 msgstr "HTML メールで送信"
 
-#: crates/fuu-app/ui/settings.slint:186
+#: crates/fuu-app/ui/settings.slint:190
 msgid "Sends an HTML version made from the text alongside the plain text (tidier quotes, signature and links). Turn off to send plain text only."
 msgstr "本文から HTML 版を作り、テキスト版と一緒に送ります（引用・署名・リンクを整えて表示）。オフにするとテキストのみで送ります。"
 
-#: crates/fuu-app/ui/settings.slint:191
+#: crates/fuu-app/ui/settings.slint:195
 msgid "Default mail app"
 msgstr "既定のメールアプリ"
 
-#: crates/fuu-app/ui/settings.slint:194
+#: crates/fuu-app/ui/settings.slint:198
 msgid "Make Fuu the default"
 msgstr "Fuu を既定にする"
 
-#: crates/fuu-app/ui/settings.slint:200
+#: crates/fuu-app/ui/settings.slint:204
 msgid "Check for updates at start-up"
 msgstr "起動時に更新を確認"
 
-#: crates/fuu-app/ui/settings.slint:202
+#: crates/fuu-app/ui/settings.slint:206
 msgid "Looks at the GitHub releases and tells you about a new version. Updates are installed only after their signature is verified."
 msgstr "GitHub のリリースを確かめ、新しいバージョンがあればお知らせします。更新ファイルは署名を確かめてから使います。"
 
-#: crates/fuu-app/ui/settings.slint:209 crates/fuu-app/src/update.rs:62
+#: crates/fuu-app/ui/settings.slint:213 crates/fuu-app/src/update.rs:89
 msgid "Checking…"
 msgstr "確認しています…"
 
-#: crates/fuu-app/ui/settings.slint:209
+#: crates/fuu-app/ui/settings.slint:213
 msgid "Check now"
 msgstr "今すぐ確認"
 
-#: crates/fuu-app/ui/settings.slint:219
+#: crates/fuu-app/ui/settings.slint:223
 msgid "No accounts yet."
 msgstr "アカウントはまだありません。"
 
-#: crates/fuu-app/ui/settings.slint:242
+#: crates/fuu-app/ui/settings.slint:246
 msgid "Edit"
 msgstr "編集"
 
-#: crates/fuu-app/ui/settings.slint:264
+#: crates/fuu-app/ui/settings.slint:268
 msgid "Add an account to give each account its own signature."
 msgstr "アカウントを追加すると、アカウントごとに署名を設定できます。"
 
-#: crates/fuu-app/ui/settings.slint:276
+#: crates/fuu-app/ui/settings.slint:280
 msgid "Each account keeps its own signature."
 msgstr "署名はアカウントごとに保存します。"
 
-#: crates/fuu-app/ui/settings.slint:307
+#: crates/fuu-app/ui/settings.slint:311
 msgid "Add the signature to new messages"
 msgstr "新規メッセージに署名を入れる"
 
-#: crates/fuu-app/ui/settings.slint:308
+#: crates/fuu-app/ui/settings.slint:312
 msgid "Inserted below the text of every new message, reply and forward. Changes are saved straight away."
 msgstr "作成・返信・転送のたびに、本文の下へ挿入します。変更はすぐに保存されます。"
 
-#: crates/fuu-app/ui/settings.slint:338
+#: crates/fuu-app/ui/settings.slint:342
 msgid "e.g. Alex Taylor\nExample Ltd."
 msgstr "例）山田 太郎\n株式会社サンプル"
 
-#: crates/fuu-app/ui/settings.slint:351
+#: crates/fuu-app/ui/settings.slint:355
 msgid "Do not load remote images"
 msgstr "外部画像を読み込まない"
 
-#: crates/fuu-app/ui/settings.slint:352
+#: crates/fuu-app/ui/settings.slint:356
 msgid "Blocked by default; Fuu fetches them only when you allow it for a message. Tracking pixels are never fetched."
 msgstr "既定でブロックし、メールごとに許可したときだけ Fuu が取得します。追跡ピクセルは許可しても取得しません。"
 
-#: crates/fuu-app/ui/settings.slint:357
+#: crates/fuu-app/ui/settings.slint:361
 msgid "No remote CSS or scripts"
 msgstr "外部 CSS とスクリプトを使わない"
 
-#: crates/fuu-app/ui/settings.slint:358
+#: crates/fuu-app/ui/settings.slint:362
 msgid "Only CSS known to be safe is applied to HTML mail. JavaScript never runs."
 msgstr "HTML メールの CSS は安全と確認した範囲だけ適用します。JavaScript は実行しません。"
 
-#: crates/fuu-app/ui/settings.slint:363
+#: crates/fuu-app/ui/settings.slint:367
 msgid "Confirm before opening links"
 msgstr "リンクを開く前に確認する"
 
-#: crates/fuu-app/ui/settings.slint:364
+#: crates/fuu-app/ui/settings.slint:368
 msgid "Shows the real URL, then opens it in your default browser."
 msgstr "実際の URL を表示してから、OS の標準ブラウザで開きます。"
 
-#: crates/fuu-app/ui/settings.slint:373
+#: crates/fuu-app/ui/settings.slint:377
 msgid "Translations other than Japanese are made by AI. Corrections are welcome on GitHub."
 msgstr "日本語以外の翻訳は AI によるものです。GitHub での修正を歓迎します。"
 
-#: crates/fuu-app/ui/settings.slint:415
+#: crates/fuu-app/ui/settings.slint:413
+msgid "Messages are translated on this computer with PLaMo 3 Translate (Built with PLaMo). Larger models translate better but take more memory and time. A model is downloaded the first time it is used."
+msgstr "メールは PLaMo 3 Translate でこのコンピューターの中で翻訳します（Built with PLaMo）。大きいモデルほど訳は良くなりますが、メモリと時間を多く使います。モデルは初めて使うときにダウンロードします。"
+
+#: crates/fuu-app/ui/settings.slint:455
 msgid "Version {}"
 msgstr "バージョン {}"
 
-#: crates/fuu-app/ui/settings.slint:417
+#: crates/fuu-app/ui/settings.slint:457
 msgid "A minimal mail client with just what you need."
 msgstr "最小限の機能に絞った、ミニマルなメールクライアント。"
 
-#: crates/fuu-app/ui/settings.slint:418
+#: crates/fuu-app/ui/settings.slint:458
 msgid "Distributed under the GNU General Public License v3.0."
 msgstr "GNU General Public License v3.0 で配布しています。"
 
-#: crates/fuu-app/ui/settings.slint:419
+#: crates/fuu-app/ui/settings.slint:459
 msgid "Built with Slint (GPLv3), Blitz (MIT / Apache-2.0) and other open-source software."
 msgstr "Slint（GPLv3）、Blitz（MIT / Apache-2.0）ほかのオープンソースソフトウェアを使用しています。"
 
-#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:275
+#: crates/fuu-app/ui/setup.slint:96 crates/fuu-app/src/main.rs:278
 msgid "Edit account"
 msgstr "アカウントを編集"
 
@@ -474,187 +522,187 @@ msgstr "接続して追加"
 msgid "Add with password"
 msgstr "パスワードで追加"
 
-#: crates/fuu-app/src/mail.rs:132
+#: crates/fuu-app/src/mail.rs:133
 msgid "This message cannot be shown ({0})."
 msgstr "このメールは表示できません（{0}）。"
 
-#: crates/fuu-app/src/mail.rs:193
+#: crates/fuu-app/src/mail.rs:195
 msgid "Could not read the attachment"
 msgstr "添付ファイルを取り出せませんでした"
 
-#: crates/fuu-app/src/mail.rs:194
+#: crates/fuu-app/src/mail.rs:196
 msgid "Could not save: {0}"
 msgstr "保存できませんでした: {0}"
 
-#: crates/fuu-app/src/mail.rs:434
+#: crates/fuu-app/src/mail.rs:436
 msgid "Add an account and your mail appears here"
 msgstr "アカウントを追加すると、ここにメールが表示されます"
 
-#: crates/fuu-app/src/mail.rs:468
+#: crates/fuu-app/src/mail.rs:470
 msgid "Account settings saved"
 msgstr "アカウントの設定を保存しました"
 
-#: crates/fuu-app/src/mail.rs:485
+#: crates/fuu-app/src/mail.rs:487
 msgid "Could not open the browser: {0}"
 msgstr "ブラウザを開けませんでした: {0}"
 
-#: crates/fuu-app/src/mail.rs:541 crates/fuu-app/src/mail.rs:560
+#: crates/fuu-app/src/mail.rs:544 crates/fuu-app/src/mail.rs:563
 msgid "No messages"
 msgstr "メールはありません"
 
-#: crates/fuu-app/src/mail.rs:579
+#: crates/fuu-app/src/mail.rs:613
 msgid "Could not load the message: {0}"
 msgstr "本文を読み込めませんでした: {0}"
 
-#: crates/fuu-app/src/mail.rs:594
+#: crates/fuu-app/src/mail.rs:628
 msgid "Loaded {0} of {1} remote images"
 msgstr "外部画像を {0} / {1} 件読み込みました"
 
-#: crates/fuu-app/src/mail.rs:620
+#: crates/fuu-app/src/mail.rs:655
 msgid "Moved to Trash"
 msgstr "ゴミ箱に移動しました"
 
-#: crates/fuu-app/src/mail.rs:621
+#: crates/fuu-app/src/mail.rs:656
 msgid "Archived"
 msgstr "アーカイブしました"
 
-#: crates/fuu-app/src/mail.rs:622
+#: crates/fuu-app/src/mail.rs:657
 msgid "Moved back to Inbox"
 msgstr "受信トレイに戻しました"
 
-#: crates/fuu-app/src/mail.rs:629
+#: crates/fuu-app/src/mail.rs:668
 msgid "Sent ({0})"
 msgstr "送信しました（{0}）"
 
-#: crates/fuu-app/src/mail.rs:630 crates/fuu-app/src/mail.rs:723
+#: crates/fuu-app/src/mail.rs:669 crates/fuu-app/src/mail.rs:762
 msgid "Sent"
 msgstr "送信済み"
 
-#: crates/fuu-app/src/mail.rs:699
+#: crates/fuu-app/src/mail.rs:738
 msgid "Add one to get started"
 msgstr "追加して始めましょう"
 
-#: crates/fuu-app/src/mail.rs:722
+#: crates/fuu-app/src/mail.rs:761
 msgid "Drafts"
 msgstr "下書き"
 
-#: crates/fuu-app/src/mail.rs:725
+#: crates/fuu-app/src/mail.rs:764
 msgid "Junk"
 msgstr "迷惑メール"
 
-#: crates/fuu-app/src/mail.rs:726 crates/fuu-core/src/engine.rs:652
+#: crates/fuu-app/src/mail.rs:765 crates/fuu-core/src/engine.rs:674
 msgid "Trash"
 msgstr "ゴミ箱"
 
-#: crates/fuu-app/src/mail.rs:779 crates/fuu-app/src/main.rs:269 crates/fuu-app/src/main.rs:445 crates/fuu-app/src/main.rs:504
+#: crates/fuu-app/src/mail.rs:819 crates/fuu-app/src/main.rs:272 crates/fuu-app/src/main.rs:449 crates/fuu-app/src/main.rs:508
 msgid "(no subject)"
 msgstr "（件名なし）"
 
-#: crates/fuu-app/src/mail.rs:963
+#: crates/fuu-app/src/mail.rs:1077
 msgid "Enter an email address"
 msgstr "メールアドレスを入力してください"
 
-#: crates/fuu-app/src/mail.rs:965
+#: crates/fuu-app/src/mail.rs:1079
 msgid "Enter a password"
 msgstr "パスワードを入力してください"
 
-#: crates/fuu-app/src/mail.rs:968
+#: crates/fuu-app/src/mail.rs:1082
 msgid "Fill in the server settings"
 msgstr "サーバーの詳細設定を入力してください"
 
-#: crates/fuu-app/src/mail.rs:971
+#: crates/fuu-app/src/mail.rs:1085
 msgid "The port number is not valid"
 msgstr "ポート番号が正しくありません"
 
-#: crates/fuu-app/src/mail.rs:980 crates/fuu-app/src/mail.rs:1014
+#: crates/fuu-app/src/mail.rs:1094 crates/fuu-app/src/mail.rs:1128
 msgid "Accounts cannot be added while showing development data (start without FUU_SPIKE_FEED)"
 msgstr "開発用データの表示中は追加できません（FUU_SPIKE_FEED を外して起動してください）"
 
-#: crates/fuu-app/src/mail.rs:1010
+#: crates/fuu-app/src/mail.rs:1124
 msgid "This address does not support signing in through the browser"
 msgstr "このアドレスはブラウザでのログインに対応していません"
 
-#: crates/fuu-app/src/main.rs:251
+#: crates/fuu-app/src/main.rs:254
 msgid "You can have up to 32 tabs"
 msgstr "タブは最大 32 個までです"
 
-#: crates/fuu-app/src/main.rs:274
+#: crates/fuu-app/src/main.rs:277
 msgid "Settings"
 msgstr "設定"
 
-#: crates/fuu-app/src/main.rs:446
+#: crates/fuu-app/src/main.rs:450
 msgid "Attachment of “{0}”"
 msgstr "「{0}」の添付ファイル"
 
-#: crates/fuu-app/src/main.rs:564
+#: crates/fuu-app/src/main.rs:571
 msgid "Fuu is your default mail app."
 msgstr "Fuu が既定のメールアプリです。"
 
-#: crates/fuu-app/src/main.rs:565
+#: crates/fuu-app/src/main.rs:572
 msgid "Email links currently open another app."
 msgstr "メールアドレスのリンクを開くと、ほかのアプリが起動します。"
 
-#: crates/fuu-app/src/main.rs:566
+#: crates/fuu-app/src/main.rs:573
 msgid "Available when Fuu runs as an app (Fuu.app)."
 msgstr "アプリとして（Fuu.app から）起動すると設定できます。"
 
-#: crates/fuu-app/src/main.rs:595
+#: crates/fuu-app/src/main.rs:602
 msgid "Could not open the email link"
 msgstr "メールのリンクを開けませんでした"
 
-#: crates/fuu-app/src/main.rs:616
+#: crates/fuu-app/src/main.rs:623
 msgid "(no account set up)"
 msgstr "（アカウント未設定）"
 
-#: crates/fuu-app/src/main.rs:894
+#: crates/fuu-app/src/main.rs:945
 msgid "System default"
 msgstr "システムの設定に合わせる"
 
-#: crates/fuu-app/src/main.rs:918
+#: crates/fuu-app/src/main.rs:978
 msgid "Could not save settings: {0}"
 msgstr "設定を保存できませんでした: {0}"
 
-#: crates/fuu-app/src/main.rs:1198
+#: crates/fuu-app/src/main.rs:1308
 msgid "Saved: {0}"
 msgstr "保存しました: {0}"
 
-#: crates/fuu-app/src/main.rs:1356
+#: crates/fuu-app/src/main.rs:1466
 msgid "Copied {0} characters"
 msgstr "{0} 文字をコピー"
 
-#: crates/fuu-app/src/main.rs:1421
+#: crates/fuu-app/src/main.rs:1531
 msgid "Choose Fuu in Default apps to finish"
 msgstr "「既定のアプリ」で Fuu を選ぶと設定されます"
 
-#: crates/fuu-app/src/main.rs:1465 crates/fuu-app/src/main.rs:1999
+#: crates/fuu-app/src/main.rs:1575 crates/fuu-app/src/main.rs:2142
 msgid "Reply all"
 msgstr "全員に返信"
 
-#: crates/fuu-app/src/main.rs:1465
+#: crates/fuu-app/src/main.rs:1575
 msgid "Reply"
 msgstr "返信"
 
-#: crates/fuu-app/src/main.rs:1508
+#: crates/fuu-app/src/main.rs:1618
 msgid "Forward"
 msgstr "転送"
 
-#: crates/fuu-app/src/main.rs:1636
+#: crates/fuu-app/src/main.rs:1746
 msgid "Cannot send while showing development data"
 msgstr "開発用データの表示中は送信できません"
 
-#: crates/fuu-app/src/main.rs:1638
+#: crates/fuu-app/src/main.rs:1748
 msgid "There is no account to send from"
 msgstr "送信元のアカウントがありません"
 
-#: crates/fuu-app/src/main.rs:1645 crates/fuu-core/src/compose.rs:443
+#: crates/fuu-app/src/main.rs:1755 crates/fuu-core/src/compose.rs:443
 msgid "Enter a recipient"
 msgstr "宛先を入力してください"
 
-#: crates/fuu-app/src/main.rs:1726
+#: crates/fuu-app/src/main.rs:1836
 msgid "Could not read: {0}"
 msgstr "読み込めませんでした: {0}"
 
-#: crates/fuu-app/src/main.rs:1728
+#: crates/fuu-app/src/main.rs:1838
 msgid "The attachments total {0}. Some servers will not accept that much"
 msgstr "添付の合計が {0} です。サーバーによっては受け付けられません"
 
@@ -734,27 +782,59 @@ msgstr "今月"
 msgid "{0} {1}"
 msgstr "{1}年{0}"
 
-#: crates/fuu-app/src/update.rs:77
+#: crates/fuu-app/src/translate.rs:81
+msgid "{0} ({1}, downloaded)"
+msgstr "{0}（{1}、ダウンロード済み）"
+
+#: crates/fuu-app/src/translate.rs:83
+msgid "{0} ({1} to download)"
+msgstr "{0}（ダウンロード {1}）"
+
+#: crates/fuu-app/src/translate.rs:137
+msgid "No folder for application data"
+msgstr "アプリのデータを置くフォルダーがありません"
+
+#: crates/fuu-app/src/translate.rs:174
+msgid "Could not download the translation model: {0}"
+msgstr "翻訳モデルをダウンロードできませんでした: {0}"
+
+#: crates/fuu-app/src/translate.rs:191
+msgid "The translation model is not installed"
+msgstr "翻訳モデルが入っていません"
+
+#: crates/fuu-app/src/translate.rs:192
+msgid "Could not load the translation model: {0}"
+msgstr "翻訳モデルを読み込めませんでした: {0}"
+
+#: crates/fuu-app/src/translate.rs:231
+msgid "This message is long: only its beginning was translated"
+msgstr "長いメールのため、冒頭だけを翻訳しました"
+
+#: crates/fuu-app/src/translate.rs:236
+msgid "Could not translate: {0}"
+msgstr "翻訳できませんでした: {0}"
+
+#: crates/fuu-app/src/update.rs:108
 msgid "Version {0} is available."
 msgstr "新しいバージョン {0} があります。"
 
-#: crates/fuu-app/src/update.rs:82
+#: crates/fuu-app/src/update.rs:113
 msgid "You have the latest version ({0})."
 msgstr "最新のバージョン（{0}）です。"
 
-#: crates/fuu-app/src/update.rs:87
+#: crates/fuu-app/src/update.rs:118
 msgid "Could not check: {0}"
 msgstr "確認できませんでした: {0}"
 
-#: crates/fuu-app/src/update.rs:132
+#: crates/fuu-app/src/update.rs:163
 msgid "Could not download: {0}"
 msgstr "ダウンロードできませんでした: {0}"
 
-#: crates/fuu-app/src/update.rs:139
+#: crates/fuu-app/src/update.rs:170
 msgid "Version {0} is installed. Restart to use it."
 msgstr "バージョン {0} を入れました。再起動すると使えます。"
 
-#: crates/fuu-app/src/update.rs:141
+#: crates/fuu-app/src/update.rs:172
 msgid "Could not update: {0}"
 msgstr "更新できませんでした: {0}"
 
@@ -914,75 +994,75 @@ msgstr "設定ファイルの読み書きに失敗しました: {0}"
 msgid "Could not understand the settings file: {0}"
 msgstr "設定ファイルを解釈できません: {0}"
 
-#: crates/fuu-core/src/engine.rs:229 crates/fuu-core/src/engine.rs:244 crates/fuu-core/src/engine.rs:282 crates/fuu-core/src/engine.rs:449
+#: crates/fuu-core/src/engine.rs:235 crates/fuu-core/src/engine.rs:250 crates/fuu-core/src/engine.rs:288 crates/fuu-core/src/engine.rs:455
 msgid "Connecting to {0}…"
 msgstr "{0} に接続しています…"
 
-#: crates/fuu-core/src/engine.rs:242 crates/fuu-core/src/engine.rs:713
+#: crates/fuu-core/src/engine.rs:248 crates/fuu-core/src/engine.rs:735
 msgid "Account not found"
 msgstr "アカウントが見つかりません"
 
-#: crates/fuu-core/src/engine.rs:273
+#: crates/fuu-core/src/engine.rs:279
 msgid "No OAuth provider given"
 msgstr "OAuth のプロバイダーが指定されていません"
 
-#: crates/fuu-core/src/engine.rs:280
+#: crates/fuu-core/src/engine.rs:286
 msgid "{0} did not issue a refresh token"
 msgstr "{0} がリフレッシュ トークンを発行しませんでした"
 
-#: crates/fuu-core/src/engine.rs:298
+#: crates/fuu-core/src/engine.rs:304
 msgid "No OAuth client ID for {0} is set up. Put client_id in {1} in the settings folder"
 msgstr "{0} の OAuth クライアント ID が設定されていません。設定フォルダーの {1} に client_id を書いてください"
 
-#: crates/fuu-core/src/engine.rs:310
+#: crates/fuu-core/src/engine.rs:316
 msgid "Sign in to {0} in your browser…"
 msgstr "ブラウザで {0} にログインしてください…"
 
-#: crates/fuu-core/src/engine.rs:324
+#: crates/fuu-core/src/engine.rs:330
 msgid "Unknown OAuth provider"
 msgstr "OAuth のプロバイダーが不明です"
 
-#: crates/fuu-core/src/engine.rs:335
+#: crates/fuu-core/src/engine.rs:341
 msgid "No OAuth client ID for {0} is set up ({1})"
 msgstr "{0} の OAuth クライアント ID が設定されていません（{1}）"
 
-#: crates/fuu-core/src/engine.rs:340
+#: crates/fuu-core/src/engine.rs:346
 msgid "No sign-in found. Please sign in again"
 msgstr "ログイン情報が見つかりません。再ログインしてください"
 
-#: crates/fuu-core/src/engine.rs:351
+#: crates/fuu-core/src/engine.rs:357
 msgid "The sign-in has expired or was revoked ({0})"
 msgstr "ログインの有効期限が切れたか、取り消されました（{0}）"
 
-#: crates/fuu-core/src/engine.rs:417
+#: crates/fuu-core/src/engine.rs:423
 msgid "Could not save the signature: {0}"
 msgstr "署名を保存できませんでした: {0}"
 
-#: crates/fuu-core/src/engine.rs:581
+#: crates/fuu-core/src/engine.rs:587
 msgid "Loading messages…"
 msgstr "メールを読み込んでいます…"
 
-#: crates/fuu-core/src/engine.rs:656
+#: crates/fuu-core/src/engine.rs:678
 msgid "No {0} folder found"
 msgstr "{0}フォルダーが見つかりません"
 
-#: crates/fuu-core/src/engine.rs:659
+#: crates/fuu-core/src/engine.rs:681
 msgid "It is already in that folder"
 msgstr "すでにそのフォルダーにあります"
 
-#: crates/fuu-core/src/engine.rs:700
+#: crates/fuu-core/src/engine.rs:722
 msgid "Created the archive folder “{0}”, but it is not in the folder list"
 msgstr "アーカイブフォルダー「{0}」を作成しましたが、一覧に見つかりません"
 
-#: crates/fuu-core/src/engine.rs:705
+#: crates/fuu-core/src/engine.rs:727
 msgid "Could not create an archive folder: {0}"
 msgstr "アーカイブフォルダーを作成できませんでした: {0}"
 
-#: crates/fuu-core/src/engine.rs:752
+#: crates/fuu-core/src/engine.rs:774
 msgid "Could not save to the Sent folder: {0}"
 msgstr "送信済みフォルダーに保存できませんでした: {0}"
 
-#: crates/fuu-core/src/engine.rs:755
+#: crates/fuu-core/src/engine.rs:777
 msgid "Not saved: no Sent folder found"
 msgstr "送信済みフォルダーが見つからないため保存していません"
 
@@ -1006,9 +1086,29 @@ msgstr "IMAP サーバーとの通信に失敗しました: {0}"
 msgid "The server did not answer (timed out)"
 msgstr "サーバーの応答がありません（タイムアウト）"
 
-#: crates/fuu-core/src/imap.rs:422
+#: crates/fuu-core/src/imap.rs:373 crates/fuu-core/src/imap.rs:531
 msgid "Message UID {0} not found"
 msgstr "UID {0} のメールが見つかりません"
+
+#: crates/fuu-core/src/model.rs:97
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
+#: crates/fuu-core/src/model.rs:136
+msgid "Could not set up a secure connection"
+msgstr "安全な接続を準備できませんでした"
+
+#: crates/fuu-core/src/model.rs:194
+msgid "Download failed (HTTP {0})"
+msgstr "ダウンロードに失敗しました（HTTP {0}）"
+
+#: crates/fuu-core/src/model.rs:207
+msgid "The downloaded model is larger than expected"
+msgstr "ダウンロードしたモデルが想定より大きいです"
+
+#: crates/fuu-core/src/model.rs:226
+msgid "The downloaded model failed verification; please try again"
+msgstr "ダウンロードしたモデルの検証に失敗しました。もう一度お試しください"
 
 #: crates/fuu-core/src/oauth.rs:143
 msgid "You need to sign in again ({0})"

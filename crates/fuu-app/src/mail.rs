@@ -176,11 +176,12 @@ pub fn attachment_items(body: &Body) -> Vec<AttachmentItem> {
         .collect()
 }
 
-fn human_size(bytes: u64) -> String {
+pub fn human_size(bytes: u64) -> String {
     match bytes {
         b if b < 1024 => format!("{b} B"),
         b if b < 1024 * 1024 => format!("{:.0} KB", b as f64 / 1024.0),
-        b => format!("{:.1} MB", b as f64 / (1024.0 * 1024.0)),
+        b if b < 1024 * 1024 * 1024 => format!("{:.1} MB", b as f64 / (1024.0 * 1024.0)),
+        b => format!("{:.1} GB", b as f64 / (1024.0 * 1024.0 * 1024.0)),
     }
 }
 
@@ -658,8 +659,11 @@ fn handle(ui: &AppWindow, event: Event) {
             crate::notify(&ui, what, false);
             ui.invoke_message_moved(account_id.into(), folder.into(), uid as i32);
         }
-        Event::Sent { draft_id, warning, .. } => {
+        Event::Sent { account_id, draft_id, warning, answered } => {
             DATA.with(|d| d.borrow_mut().conversations.clear());
+            if let Some((folder, uid)) = answered {
+                mark_row_answered(&ui, &account_id, &folder, uid);
+            }
             crate::notify(&ui, match warning {
                 Some(w) => SharedString::from(tr!("Sent ({0})", w)),
                 None => SharedString::from(tr!("Sent")),
@@ -798,6 +802,7 @@ fn list_rows(messages: &[MessageSummary]) -> Vec<MessageRow> {
         .map(|(i, m)| MessageRow {
             section: crate::sections::date_section(m.date, today).into(),
             index: i as i32,
+            has_thread: m.in_thread(messages),
             ..row_from_summary(m)
         })
         .collect();
@@ -816,7 +821,27 @@ fn row_from_summary(m: &MessageSummary) -> MessageRow {
         date: format_date(m.date).into(),
         unread: !m.seen,
         attachment: m.attachment,
+        answered: m.answered,
         ..Default::default()
+    }
+}
+
+/// Show a just-answered message as replied (and as part of a conversation)
+/// without waiting for the next refresh of the list.
+fn mark_row_answered(ui: &AppWindow, account_id: &str, folder: &str, uid: u32) {
+    let row = DATA.with(|d| {
+        let mut d = d.borrow_mut();
+        if d.active.as_deref() != Some(account_id) || d.folder != folder { return None; }
+        let row = d.summaries.iter().position(|m| m.uid == uid)?;
+        d.summaries[row].answered = true;
+        Some(row)
+    });
+    let Some(row) = row else { return };
+    let model = ui.get_messages();
+    if let Some(vec) = model.as_any().downcast_ref::<VecModel<MessageRow>>() {
+        if let Some(data) = vec.row_data(row) {
+            vec.set_row_data(row, MessageRow { answered: true, has_thread: true, ..data });
+        }
     }
 }
 
@@ -831,7 +856,16 @@ fn set_conversation_rows(ui: &AppWindow, row: usize, messages: &[ConversationMes
     let model = ui.get_messages();
     if let Some(vec) = model.as_any().downcast_ref::<VecModel<MessageRow>>() {
         if let Some(data) = vec.row_data(row) {
-            vec.set_row_data(row, MessageRow { conversation: ModelRc::new(VecModel::from(rows)), conversation_loading: false, ..data });
+            // The guess from the list was wrong: nothing else belongs to this
+            // message, so there is nothing to expand.
+            let alone = rows.is_empty();
+            vec.set_row_data(row, MessageRow {
+                has_thread: !alone,
+                conversation_open: data.conversation_open && !alone,
+                conversation: ModelRc::new(VecModel::from(rows)),
+                conversation_loading: false,
+                ..data
+            });
         }
     }
 }
@@ -841,6 +875,7 @@ pub fn toggle_conversation(ui: &AppWindow, row: usize) {
     let model = ui.get_messages();
     let Some(vec) = model.as_any().downcast_ref::<VecModel<MessageRow>>() else { return };
     let Some(data) = vec.row_data(row) else { return };
+    if !data.has_thread && !data.conversation_open { return; }
     let open = !data.conversation_open;
     vec.set_row_data(row, MessageRow { conversation_open: open, conversation_loading: open && !is_spike(), conversation: ModelRc::default(), ..data });
     if !open || is_spike() { return; }

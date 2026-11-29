@@ -82,3 +82,36 @@
   metadata timeout and 30-minute payload timeout. The update was detected,
   downloaded over the slow connection and verified successfully. Preparing
   alpha.5 to deliver the fix.
+- Published alpha.5 after Windows, macOS and Linux CI passed (release workflow
+  44876089007). Verified the published Windows installer's checksum and
+  signature, and the checksum of `latest.json`; the latest release is alpha.5.
+  Other alpha.5 payloads were built successfully but were not downloaded for
+  independent signature verification.
+
+## Replied marker, conversation expander and local translation
+
+- List rows show `\Answered` as a reply icon; the conversation expander appears
+  only when ENVELOPE In-Reply-To, `\Answered` or another message on the page
+  suggests an exchange. Sent replies mark their message immediately.
+- Added local translation with PLaMo 3 Translate (0.8B default, 2B, 8B) through
+  llama.cpp: pinned, SHA-256-verified downloads after consent, token-level
+  prompt assembly so mail text cannot inject PFML3 tags, output through the
+  sanitiser. Metal on macOS, Vulkan with run-time-loaded ggml backends on
+  Windows, CPU on Linux. `llama-cpp-2` is a pinned git dependency until a
+  crates.io release has the PLaMo 3 tokenizer.
+- Windows builds need LLVM, the Vulkan SDK, Ninja (`CMAKE_GENERATOR=Ninja`; the
+  Visual Studio generator races in `vulkan-shaders-gen`) and
+  `core.longpaths`. macOS builds may need `SDKROOT` set to Xcode's SDK.
+- Verified with `cargo test --workspace` on Windows and macOS, real-model runs
+  on Vulkan, CPU and Metal, and snapshots. PR 7 CI passed on all three
+  platforms. A first GPU translation stalls while shaders compile.
+
+## Alpha.6 release preparation
+
+- The user authorised alpha.6 with the translation feature. Set version
+  `0.1.0-alpha.6` and added release notes.
+- `fuu.exe` now needs `llama.dll` and `ggml.dll` at start-up, so the release
+  workflow fails the Windows build if the installer lacks the llama.cpp DLLs.
+  A local `cargo packager --release --formats nsis` build contained all
+  fourteen DLLs beside `fuu.exe`, and `fuu.exe` extracted from that installer
+  started in snapshot mode.
