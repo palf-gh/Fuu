@@ -120,7 +120,16 @@ jobs:
               fragment "$tgz" app
               # A plain dmg (create-dmg's Finder styling needs a GUI session).
               mkdir -p dmgroot && cp -R dist/Fuu.app dmgroot/ && ln -s /Applications dmgroot/Applications
-              hdiutil create -quiet -volname Fuu -srcfolder dmgroot -ov -format UDZO "out/Fuu_${VERSION}_${arch}.dmg" ;;
+              # An explicit size with headroom: hdiutil's own estimate failed
+              # (silently with -quiet) once llama.cpp made the app larger. Errors
+              # are shown and the step is retried, as hdiutil is flaky on runners.
+              size=$(( $(du -sm dmgroot | cut -f1) * 13 / 10 + 32 ))
+              echo "dmg source $(du -sh dmgroot | cut -f1), image ${size}m"
+              for attempt in 1 2 3; do
+                if hdiutil create -volname Fuu -srcfolder dmgroot -ov -format UDZO -size "${size}m" "out/Fuu_${VERSION}_${arch}.dmg"; then break; fi
+                if [[ $attempt == 3 ]]; then exit 1; fi
+                echo "hdiutil failed (attempt $attempt); retrying"; sleep 10
+              done ;;
             linux-x86_64)
               img="fuu_${VERSION}_x86_64.AppImage"
               cp "dist/$img" "dist/$img.sig" "dist/fuu_${VERSION}_amd64.deb" out/
